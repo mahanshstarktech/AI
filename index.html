@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI — Principles of Artificial Intelligence | RTU Exam Prep</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap');
+:root {
+  --bg:#050d10;--surface:#0c1e28;--surface2:#102534;
+  --border:#1a3545;--border2:#0e2030;
+  --ai:#a78bfa;--ai2:#c4b5fd;
+  --u1:#22d3ee;--u2:#f97316;--u3:#ef4444;--u4:#a78bfa;--u5:#10b981;--u6:#3b82f6;
+  --upred:#f59e0b;--gold:#fbbf24;--text:#dde8f2;--dim:#3a5868;--dim2:#6090a8;
+  --mono:'JetBrains Mono',monospace;--head:'Fraunces',serif;--body:'Outfit',sans-serif;
+  --content-max:1400px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:19px;}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.82;overflow-x:hidden;}
+@media(min-width:1400px){html{font-size:20px;}}
+@media(min-width:1800px){html{font-size:21px;}}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+/* NAV */
+.topnav{position:sticky;top:0;z-index:100;background:rgba(5,13,16,.96);backdrop-filter:blur(24px);border-bottom:1px solid var(--border2);padding:0 28px;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;}
+.topnav::-webkit-scrollbar{display:none;}
+.tnlabel{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ai);padding:15px 14px 15px 0;border-right:1px solid var(--border);margin-right:8px;white-space:nowrap;flex-shrink:0;}
+.tnlink{font-family:var(--mono);font-size:12px;padding:8px 14px;border-radius:6px;text-decoration:none;color:var(--dim2);white-space:nowrap;flex-shrink:0;transition:all .18s;border:1px solid transparent;}
+.tnlink:hover{color:var(--text);background:var(--surface2);}
+.tnlink.active{color:var(--ai);background:rgba(167,139,250,.1);border-color:rgba(167,139,250,.3);}
+.tnlink.pyq{color:var(--upred);background:rgba(245,158,11,.07);border-color:rgba(245,158,11,.22);}
+
+/* CREDIT */
+.credit-band{background:#060e14;border-bottom:1px solid var(--border2);padding:11px 32px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;}
+.credit-text{font-family:var(--mono);font-size:12px;color:var(--dim2);}
+.credit-text span{color:var(--ai);font-weight:600;}
+.credit-link{font-family:var(--mono);font-size:11px;padding:4px 14px;border-radius:5px;border:1px solid var(--border);color:var(--dim2);text-decoration:none;transition:all .2s;}
+.credit-link:hover{border-color:var(--ai);color:var(--ai);}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:72px 5vw 60px;background:var(--bg);}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(167,139,250,.09) 1px,transparent 1px),radial-gradient(circle,rgba(34,211,238,.05) 1px,transparent 1px);background-size:44px 44px,88px 88px;background-position:0 0,22px 22px;animation:dotDrift 30s linear infinite;}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 10% 50%,rgba(167,139,250,.09) 0%,transparent 65%),radial-gradient(ellipse 45% 50% at 85% 15%,rgba(34,211,238,.05) 0%,transparent 60%);pointer-events:none;}
+@keyframes dotDrift{0%{transform:translate(0,0);}100%{transform:translate(44px,44px);}}
+.hero-inner{position:relative;z-index:1;max-width:var(--content-max);margin:0 auto;}
+.hero-tag{font-family:var(--mono);font-size:12px;color:var(--ai);letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.hero-dot{width:8px;height:8px;border-radius:50%;background:var(--ai);box-shadow:0 0 14px var(--ai);animation:blink 2.5s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
+.hero h1{font-family:var(--head);font-weight:800;font-size:clamp(36px,5.5vw,74px);line-height:1.02;color:#fff;letter-spacing:-1.5px;margin-bottom:18px;}
+.hero h1 span{color:var(--ai);}
+.hero h1 em{color:var(--u1);font-style:normal;}
+.hero-sub{color:var(--dim2);font-size:clamp(17px,1.7vw,20px);max-width:720px;line-height:1.8;margin-bottom:22px;}
+.hero-badges{display:flex;gap:8px;flex-wrap:wrap;}
+.badge{font-family:var(--mono);font-size:12px;padding:5px 14px;border-radius:5px;border:1px solid;}
+.badge-v{color:var(--ai);border-color:rgba(167,139,250,.35);background:rgba(167,139,250,.08);}
+.badge-r{color:var(--u3);border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.08);}
+.badge-c{color:var(--u1);border-color:rgba(34,211,238,.35);background:rgba(34,211,238,.08);}
+.badge-o{color:var(--u2);border-color:rgba(249,115,22,.35);background:rgba(249,115,22,.08);}
+.badge-g{color:var(--u5);border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.08);}
+.badge-gold{color:var(--upred);border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.08);}
+
+/* PAGE */
+.page-wrap{max-width:var(--content-max);margin:0 auto;padding:0 clamp(20px,4vw,80px);}
+
+/* STATS */
+.stats-strip{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.stats-inner{max-width:var(--content-max);margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));padding:28px clamp(20px,4vw,80px);}
+.stat-item{text-align:center;padding:8px 0;}
+.stat-num{font-family:var(--head);font-size:clamp(28px,4vw,44px);font-weight:800;color:var(--ai);line-height:1;display:block;margin-bottom:5px;}
+.stat-label{font-family:var(--mono);font-size:10px;color:var(--dim2);text-transform:uppercase;letter-spacing:1.5px;}
+
+/* SECTION WRAP */
+.section-wrap{padding:56px 0;}
+.section-head{margin-bottom:28px;}
+.section-head h2{font-family:var(--head);font-size:clamp(22px,3vw,34px);font-weight:800;color:#fff;margin-bottom:6px;}
+.section-head .sub{font-family:var(--mono);font-size:.72rem;color:var(--dim2);letter-spacing:1px;}
+
+/* IMPORTANCE BARS */
+.imp-grid{display:flex;flex-direction:column;gap:12px;}
+.imp-row{display:grid;grid-template-columns:clamp(160px,22vw,260px) 1fr 54px;align-items:center;gap:14px;}
+.imp-label{font-family:var(--mono);font-size:.74rem;color:var(--dim2);}
+.imp-bar{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;}
+.imp-bar-fill{height:100%;border-radius:4px;animation:barGrow 1.2s cubic-bezier(.22,1,.36,1) both;}
+@keyframes barGrow{from{width:0!important;}}
+.fill-hot{background:var(--u3);}
+.fill-high{background:var(--ai);}
+.fill-med{background:var(--upred);}
+.fill-low{background:var(--u5);}
+.imp-pct{font-family:var(--mono);font-size:.73rem;font-weight:700;text-align:right;}
+.pct-hot{color:var(--u3);}
+.pct-high{color:var(--ai);}
+.pct-med{color:var(--upred);}
+
+/* UNIT CARDS */
+.unit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;}
+.unit-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:26px;text-decoration:none;transition:all .22s;display:block;position:relative;overflow:hidden;}
+.unit-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.unit-card.u1::before{background:var(--ai);}
+.unit-card.u2::before{background:var(--u3);}
+.unit-card.u3::before{background:var(--u2);}
+.unit-card.u4::before{background:var(--u5);}
+.unit-card.u5::before{background:var(--u6);}
+.unit-card.u6::before{background:var(--u1);}
+.unit-card:hover{transform:translateY(-4px);border-color:var(--ai);box-shadow:0 12px 40px rgba(167,139,250,.18);}
+.unit-num{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dim2);margin-bottom:10px;}
+.unit-name{font-family:var(--head);font-size:clamp(18px,2vw,23px);font-weight:800;color:#fff;margin-bottom:10px;line-height:1.25;}
+.unit-topics{font-size:.86rem;color:var(--dim2);line-height:1.78;margin-bottom:16px;}
+.unit-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border2);}
+.unit-go{font-family:var(--mono);font-size:11px;color:var(--ai);transition:gap .2s;display:flex;align-items:center;gap:5px;}
+.unit-card:hover .unit-go{gap:9px;}
+.unit-tag{font-family:var(--mono);font-size:10px;padding:3px 9px;border-radius:3px;background:var(--surface2);border:1px solid var(--border);}
+.unit-tag.hot{color:var(--u3);border-color:rgba(239,68,68,.25);background:rgba(239,68,68,.07);}
+.unit-tag.mid{color:var(--upred);border-color:rgba(245,158,11,.25);background:rgba(245,158,11,.07);}
+
+/* CONTENT SECTIONS (Unit 1) */
+.theory-block{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px 34px;margin-bottom:22px;}
+.theory-block h3{font-family:var(--head);font-size:clamp(18px,2vw,22px);font-weight:700;color:var(--ai);margin-bottom:14px;}
+.theory-block h3.orange{color:var(--u2);}
+.theory-block h3.red{color:var(--u3);}
+.theory-block h3.green{color:var(--u5);}
+.theory-block p{margin-bottom:14px;font-size:1rem;line-height:1.88;}
+.theory-block p:last-child{margin-bottom:0;}
+.theory-block ul,.theory-block ol{padding-left:24px;margin:12px 0;}
+.theory-block li{margin-bottom:9px;font-size:1rem;line-height:1.78;}
+h4{font-family:var(--head);font-size:1.05rem;font-weight:700;color:var(--text);margin:18px 0 10px;}
+
+.layman{background:rgba(167,139,250,.06);border:1px solid rgba(167,139,250,.2);border-left:3px solid var(--ai);border-radius:8px;padding:16px 20px;font-family:var(--mono);font-size:.78rem;color:#ddd6fe;margin:14px 0;line-height:1.75;}
+.layman::before{content:'💬 LAYMAN: ';color:var(--ai);font-weight:700;font-size:.8rem;}
+
+.fbox{background:#030c14;border:1px solid rgba(34,211,238,.22);border-left:3px solid var(--u1);border-radius:9px;padding:18px 22px;margin:18px 0;font-family:var(--mono);font-size:.78rem;color:#67e8f9;overflow-x:auto;line-height:1.7;}
+.fbox .flbl{font-size:.65rem;color:var(--dim);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;display:block;}
+.fbox .fl{color:#a5f3fc;font-size:.82rem;}
+.fbox .fn{color:var(--dim2);font-size:.73rem;margin-top:8px;display:block;font-style:italic;}
+
+.tip-box{border-radius:9px;padding:18px 20px;margin:16px 0;display:flex;gap:14px;}
+.tip-box.trick{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.25);}
+.tip-box.validate{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.25);}
+.tip-box.connect{background:rgba(167,139,250,.07);border:1px solid rgba(167,139,250,.25);}
+.tip-box.warning{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.25);}
+.tip-icon{font-size:21px;flex-shrink:0;margin-top:3px;}
+.tip-content{flex:1;}
+.tip-title{font-family:var(--head);font-size:.8rem;font-weight:700;margin-bottom:5px;text-transform:uppercase;letter-spacing:1px;}
+.tip-box.trick .tip-title{color:var(--gold);}
+.tip-box.validate .tip-title{color:var(--u5);}
+.tip-box.connect .tip-title{color:var(--ai);}
+.tip-box.warning .tip-title{color:var(--u3);}
+.tip-content p{font-size:.88rem;color:var(--text);margin:0;line-height:1.75;}
+
+.comp-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.88rem;display:block;overflow-x:auto;}
+.comp-table th{background:var(--surface2);padding:12px 16px;text-align:left;font-family:var(--head);font-weight:700;color:var(--u1);border-bottom:1px solid var(--border);white-space:nowrap;}
+.comp-table td{padding:11px 16px;border-bottom:1px solid var(--border);vertical-align:top;}
+.comp-table tr:last-child td{border-bottom:none;}
+.comp-table tr:hover td{background:var(--surface2);}
+
+.imp-bar-wrap{margin-bottom:12px;}
+.imp-bar-label{font-family:var(--mono);font-size:.73rem;color:var(--dim2);margin-bottom:5px;display:flex;justify-content:space-between;}
+.imp-bar2{height:7px;background:var(--surface2);border-radius:4px;overflow:hidden;}
+.imp-bar2-fill{height:100%;border-radius:4px;}
+.ibf-hot{background:var(--u3);}
+.ibf-high{background:var(--ai);}
+.ibf-med{background:var(--upred);}
+
+.sec-num{font-family:var(--mono);font-size:12px;color:var(--ai);background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.3);padding:5px 10px;border-radius:5px;min-width:40px;text-align:center;flex-shrink:0;}
+.sec-header{display:flex;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:14px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.sec-title{font-family:var(--head);font-size:clamp(22px,2.8vw,30px);font-weight:800;color:#fff;}
+
+/* PYQ */
+.pyq-section{background:#060f18;border:1px solid rgba(245,158,11,.25);border-radius:12px;padding:24px 28px;margin-top:26px;}
+.pyq-header{font-family:var(--head);font-size:1rem;font-weight:700;color:var(--upred);margin-bottom:18px;}
+.pyq-item{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:18px 20px;margin-bottom:16px;}
+.pyq-q-text{font-family:var(--head);font-size:1rem;font-weight:700;color:#fff;margin-bottom:6px;line-height:1.45;}
+.pyq-meta{font-family:var(--mono);font-size:.68rem;color:var(--dim2);margin-bottom:12px;display:flex;gap:12px;flex-wrap:wrap;}
+.topic-tag{background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.25);color:var(--ai);padding:2px 9px;border-radius:4px;font-family:var(--mono);font-size:.68rem;}
+.pred-tag{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);color:var(--upred);padding:2px 9px;border-radius:4px;font-family:var(--mono);font-size:.68rem;}
+.pyq-answer{font-size:.93rem;line-height:1.85;}
+.pyq-toggle{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:7px 16px;cursor:pointer;font-family:var(--mono);font-size:.73rem;color:var(--upred);margin-top:12px;transition:all .2s;}
+.pyq-toggle:hover{background:var(--upred);color:#000;}
+.answer-content{display:none;margin-top:16px;}
+.answer-content.open{display:block;}
+
+/* PYQ CARDS */
+.pyq-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.pyq-card{background:var(--surface);border:1px solid rgba(245,158,11,.22);border-radius:12px;padding:22px;text-decoration:none;transition:all .2s;display:block;}
+.pyq-card:hover{border-color:var(--upred);transform:translateY(-2px);}
+.pyq-year-badge{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--upred);margin-bottom:8px;}
+.pyq-title{font-family:var(--head);font-size:clamp(20px,2.5vw,28px);font-weight:800;color:#fff;margin-bottom:6px;}
+.pyq-code{font-family:var(--mono);font-size:.72rem;color:var(--dim2);margin-bottom:10px;}
+.pyq-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.pyq-tag{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:3px;background:var(--surface2);color:var(--dim2);}
+.pyq-go{font-family:var(--mono);font-size:11px;color:var(--upred);}
+
+/* PREDICTED */
+.predicted-section{background:linear-gradient(135deg,rgba(5,13,16,1) 0%,rgba(167,139,250,.04) 100%);border-top:1px solid rgba(167,139,250,.2);border-bottom:1px solid rgba(167,139,250,.2);}
+.pred-inner{max-width:var(--content-max);margin:0 auto;padding:64px clamp(20px,4vw,80px);}
+.pred-badge{display:inline-block;font-family:var(--mono);font-size:.78rem;color:var(--upred);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);padding:5px 14px;border-radius:5px;margin-bottom:14px;}
+.pred-sec-title{font-family:var(--head);font-size:clamp(22px,3vw,34px);font-weight:800;color:#fff;margin-bottom:6px;}
+.pred-sec-sub{font-family:var(--mono);font-size:.72rem;color:var(--dim2);letter-spacing:1px;margin-bottom:14px;}
+.pred-intro{font-family:var(--mono);font-size:.78rem;color:var(--dim2);line-height:1.75;margin-bottom:20px;max-width:900px;}
+.pred-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:24px;}
+.pred-card{background:var(--surface);border:1px solid rgba(245,158,11,.2);border-radius:12px;border-top:3px solid var(--upred);overflow:hidden;}
+.pred-card-head{padding:20px 22px 14px;}
+.pred-part{font-family:var(--mono);font-size:.68rem;color:var(--dim2);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.pred-q{font-family:var(--head);font-size:1rem;font-weight:700;color:#fff;line-height:1.4;margin-bottom:8px;}
+.pred-reason{font-size:.84rem;color:var(--dim2);line-height:1.7;margin-bottom:10px;}
+.pred-conf{font-family:var(--mono);font-size:.7rem;padding:3px 10px;border-radius:4px;display:inline-block;margin-bottom:14px;}
+.pred-conf.high{color:var(--u3);background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);}
+.pred-conf.med{color:var(--upred);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);}
+.pred-answer-toggle{width:100%;padding:11px 22px;background:var(--surface2);border:none;border-top:1px solid var(--border);cursor:pointer;font-family:var(--mono);font-size:.73rem;color:var(--ai);text-align:left;transition:all .2s;}
+.pred-answer-toggle:hover{background:var(--ai);color:#000;}
+.pred-answer{display:none;padding:20px 22px;border-top:1px solid var(--border);background:var(--bg);}
+.pred-answer.open{display:block;}
+.pred-answer p{font-size:.88rem;line-height:1.88;margin-bottom:12px;}
+.pred-answer strong{color:var(--ai);}
+.pred-answer ul,.pred-answer ol{padding-left:22px;margin:8px 0;}
+.pred-answer li{font-size:.88rem;margin-bottom:7px;line-height:1.78;}
+.pred-fbox{background:#030c14;border:1px solid rgba(34,211,238,.22);border-left:3px solid var(--u1);border-radius:8px;padding:14px 18px;margin:10px 0;font-family:var(--mono);font-size:.75rem;color:#67e8f9;overflow-x:auto;line-height:1.7;}
+.pred-fbox .fl{color:#a5f3fc;}
+.pred-fbox .fn{color:var(--dim2);font-size:.7rem;margin-top:6px;display:block;font-style:italic;}
+
+.dbox{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;margin:12px 0;text-align:center;overflow-x:auto;}
+.dcap{font-family:var(--mono);font-size:.7rem;color:var(--dim2);margin-top:8px;}
+
+.disc-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.25);border-radius:8px;padding:14px 18px;margin-bottom:22px;display:flex;gap:10px;align-items:flex-start;}
+.disc-box p{font-size:.84rem;color:var(--text);}
+.prep-box{background:rgba(167,139,250,.06);border:1px solid rgba(167,139,250,.25);border-radius:10px;padding:22px 26px;margin-top:28px;}
+.prep-box h3{font-family:var(--head);font-size:1.1rem;font-weight:700;color:var(--ai);margin-bottom:14px;}
+.prep-box p{font-size:.88rem;line-height:1.85;}
+.prep-box strong{color:#fff;}
+
+.hl-v{color:var(--ai);font-weight:600;}
+.hl-o{color:var(--u2);font-weight:600;}
+.hl-r{color:var(--u3);font-weight:600;}
+.hl-g{color:var(--u5);font-weight:600;}
+.hl-c{color:var(--u1);font-weight:600;}
+
+/* FOOTER */
+.site-footer{background:#030b10;border-top:1px solid var(--border2);padding:28px 5vw;text-align:center;font-family:var(--mono);font-size:.72rem;color:var(--dim);}
+.site-footer a{color:var(--dim2);text-decoration:none;margin:0 12px;transition:color .2s;}
+.site-footer a:hover{color:var(--ai);}
+.footer-links{margin-bottom:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;}
+
+/* RESPONSIVE */
+@media(max-width:900px){.pred-grid,.unit-grid{grid-template-columns:1fr;}.imp-row{grid-template-columns:1fr 1fr 48px;}.imp-label{font-size:.7rem;}}
+@media(max-width:768px){.hero{padding:44px 18px 40px;}.pred-inner{padding:44px 18px;}.section-wrap{padding:36px 0;}.theory-block{padding:20px;}.pyq-section{padding:18px;}}
+@media(max-width:600px){html{font-size:18px;}.page-wrap{padding:0 16px;}.pyq-card-grid{grid-template-columns:1fr;}}
+@media(max-width:480px){html{font-size:17px;}.hero h1{font-size:clamp(30px,10vw,46px);}}
+@media(max-width:900px) and (orientation:landscape){.hero{padding:36px 5vw;}.hero h1{font-size:clamp(28px,7vw,44px);}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <span class="tnlabel">AI · RTU</span>
+  <a class="tnlink active" href="index.html">🏠 Home + U1</a>
+  <a class="tnlink" href="unit2.html">🔍 U2: Search</a>
+  <a class="tnlink" href="unit3.html">♟️ U3: Game Playing</a>
+  <a class="tnlink" href="unit4.html">🧠 U4: Knowledge</a>
+  <a class="tnlink" href="unit5.html">📊 U5: Learning</a>
+  <a class="tnlink" href="unit6.html">💬 U6: NLP & Expert</a>
+  <a class="tnlink pyq" href="pyq.html">📋 Solved PYQs</a>
+</nav>
+
+<div class="credit-band">
+  <div class="credit-text">Crafted by <span>Mahansh Gaur</span> · B.Tech RTU Jaipur</div>
+  <a class="credit-link" href="https://www.instagram.com/mahaanshgaur_6513" target="_blank">📸 @mahaanshgaur_6513</a>
+  <a class="credit-link" href="https://github.com/mahanshstarktech" target="_blank">🐙 GitHub</a>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag"><span class="hero-dot"></span>🧠 B.Tech VI Sem · RTU Kota · 6E7105 / 6CAI4-05</div>
+    <h1>Principles of<br><span>Artificial</span> <em>Intelligence</em></h1>
+    <p class="hero-sub">A complete exam-ready guide — A* Search, Minimax + Alpha-Beta, Supervised vs Unsupervised, NLP steps, Bayesian Networks — explained from scratch with all RTU PYQs 2019–2025 solved + full predicted 2026 paper with answers and diagrams.</p>
+    <div class="hero-badges">
+      <span class="badge badge-r">🔥 A* Search — 3 Consecutive Years Part C</span>
+      <span class="badge badge-gold">🔮 2026 Predicted + Full Answers</span>
+      <span class="badge badge-v">Minimax + Alpha-Beta — 4 of 5 Papers</span>
+      <span class="badge badge-c">Supervised vs Unsupervised — 3 Consecutive Years</span>
+      <span class="badge badge-o">Diagrams = 3–4 Marks Each</span>
+      <span class="badge badge-g">RTU PYQs 2019–2025 Solved</span>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item"><span class="stat-num">6</span><span class="stat-label">Units Covered</span></div>
+    <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">Years PYQs</span></div>
+    <div class="stat-item"><span class="stat-num">50+</span><span class="stat-label">PYQ Solutions</span></div>
+    <div class="stat-item"><span class="stat-num">100%</span><span class="stat-label">A* — 3 Consec. Years</span></div>
+    <div class="stat-item"><span class="stat-num">15+</span><span class="stat-label">Search Algorithms</span></div>
+    <div class="stat-item"><span class="stat-num">70</span><span class="stat-label">Max Marks</span></div>
+  </div>
+</div>
+
+<div class="page-wrap">
+<!-- IMPORTANCE -->
+<div class="section-wrap">
+  <div class="section-head">
+    <h2>Topic Importance — RTU AI Exam</h2>
+    <div class="sub">BASED ON 5-YEAR PYQ ANALYSIS (2019–2025) · 6E7105 / 6CAI4-05</div>
+  </div>
+  <div class="imp-grid">
+    <div class="imp-row"><span class="imp-label">A* Search (Algorithm + Proof)</span><div class="imp-bar"><div class="imp-bar-fill fill-hot" style="width:100%"></div></div><span class="imp-pct pct-hot">100% 🔮</span></div>
+    <div class="imp-row"><span class="imp-label">Minimax + Alpha-Beta (Game Tree)</span><div class="imp-bar"><div class="imp-bar-fill fill-hot" style="width:98%"></div></div><span class="imp-pct pct-hot">98% 🔮</span></div>
+    <div class="imp-row"><span class="imp-label">Supervised vs Unsupervised Learning</span><div class="imp-bar"><div class="imp-bar-fill fill-hot" style="width:95%"></div></div><span class="imp-pct pct-hot">95% 🔮</span></div>
+    <div class="imp-row"><span class="imp-label">NLP Steps (Tokenize/POS/NER/Sentiment)</span><div class="imp-bar"><div class="imp-bar-fill fill-high" style="width:90%"></div></div><span class="imp-pct pct-high">90% 🔮</span></div>
+    <div class="imp-row"><span class="imp-label">Forward vs Backward Chaining</span><div class="imp-bar"><div class="imp-bar-fill fill-high" style="width:88%"></div></div><span class="imp-pct pct-high">88% 🔮</span></div>
+    <div class="imp-row"><span class="imp-label">Bayesian Networks + Inference</span><div class="imp-bar"><div class="imp-bar-fill fill-high" style="width:85%"></div></div><span class="imp-pct pct-high">85% 🔮</span></div>
+    <div class="imp-row"><span class="imp-label">BFS vs DFS Comparison</span><div class="imp-bar"><div class="imp-bar-fill fill-high" style="width:82%"></div></div><span class="imp-pct pct-high">82%</span></div>
+    <div class="imp-row"><span class="imp-label">Intelligent Agent vs Rational Agent</span><div class="imp-bar"><div class="imp-bar-fill fill-high" style="width:80%"></div></div><span class="imp-pct pct-high">80% 🔮</span></div>
+    <div class="imp-row"><span class="imp-label">FOL Quantifiers + Conversion</span><div class="imp-bar"><div class="imp-bar-fill fill-high" style="width:78%"></div></div><span class="imp-pct pct-high">78% 🔮</span></div>
+    <div class="imp-row"><span class="imp-label">Neural Networks</span><div class="imp-bar"><div class="imp-bar-fill fill-high" style="width:75%"></div></div><span class="imp-pct pct-high">75%</span></div>
+    <div class="imp-row"><span class="imp-label">Expert Systems Architecture</span><div class="imp-bar"><div class="imp-bar-fill fill-med" style="width:72%"></div></div><span class="imp-pct pct-med">72%</span></div>
+    <div class="imp-row"><span class="imp-label">CSP + Cryptarithmetic</span><div class="imp-bar"><div class="imp-bar-fill fill-med" style="width:70%"></div></div><span class="imp-pct pct-med">70%</span></div>
+    <div class="imp-row"><span class="imp-label">Heuristic Function + Admissibility</span><div class="imp-bar"><div class="imp-bar-fill fill-med" style="width:68%"></div></div><span class="imp-pct pct-med">68%</span></div>
+    <div class="imp-row"><span class="imp-label">Water Jug / 8-Puzzle Problem</span><div class="imp-bar"><div class="imp-bar-fill fill-med" style="width:65%"></div></div><span class="imp-pct pct-med">65%</span></div>
+    <div class="imp-row"><span class="imp-label">Probability + Bayes Theorem Numerical</span><div class="imp-bar"><div class="imp-bar-fill fill-med" style="width:60%"></div></div><span class="imp-pct pct-med">60%</span></div>
+  </div>
+</div>
+
+<!-- UNIT CARDS -->
+<div class="section-wrap">
+  <div class="section-head"><h2>All Units at a Glance</h2><div class="sub">CLICK ANY UNIT TO OPEN FULL STUDY GUIDE</div></div>
+  <div class="unit-grid">
+    <a class="unit-card u1" href="index.html">
+      <div class="unit-num">Units 01–02 (This Page)</div>
+      <div class="unit-name">Introduction to AI &amp; Intelligent Agents + Search</div>
+      <div class="unit-topics">What is AI? · Intelligent vs Rational Agent · PEAS · Types of Agents · Uninformed Search (BFS, DFS, ID-DFS, Bidirectional) · Informed Search (Heuristic, Greedy, A*, AO*) · CSP</div>
+      <div class="unit-footer"><span class="unit-go">You are here ✓</span><span class="unit-tag mid">80% importance</span></div>
+    </a>
+    <a class="unit-card u2" href="unit3.html">
+      <div class="unit-num">Unit 03</div>
+      <div class="unit-name">Game Playing</div>
+      <div class="unit-topics">Minimax Algorithm · Alpha-Beta Pruning · Worked Game Trees · Tic-Tac-Toe · Water Jug Problem · Chess Problem · 8-Puzzle / Tile Problem · Game as Search</div>
+      <div class="unit-footer"><span class="unit-go">Open guide →</span><span class="unit-tag hot">🔥 98% — 4 of 5 Papers</span></div>
+    </a>
+    <a class="unit-card u3" href="unit4.html">
+      <div class="unit-num">Unit 04</div>
+      <div class="unit-name">Knowledge &amp; Reasoning</div>
+      <div class="unit-topics">Propositional Logic · First Order Logic · Quantifiers (∀,∃) · FOL Conversion · Theorem Proving · Forward/Backward Chaining · Bayesian Networks · Probability</div>
+      <div class="unit-footer"><span class="unit-go">Open guide →</span><span class="unit-tag hot">🔥 Forward/Backward = CERTAIN</span></div>
+    </a>
+    <a class="unit-card u4" href="unit5.html">
+      <div class="unit-num">Unit 05</div>
+      <div class="unit-name">Machine Learning</div>
+      <div class="unit-topics">Supervised vs Unsupervised · Decision Trees · SVM · Market Basket Analysis · Neural Networks · Backpropagation · K-Means Clustering · Reinforcement Learning</div>
+      <div class="unit-footer"><span class="unit-go">Open guide →</span><span class="unit-tag hot">🔥 95% — 3 Consecutive Years</span></div>
+    </a>
+    <a class="unit-card u5" href="unit6.html">
+      <div class="unit-num">Unit 06</div>
+      <div class="unit-name">NLP, Expert Systems &amp; Robotics</div>
+      <div class="unit-topics">NLP Steps (Morphological/Syntactic/Semantic/Pragmatic) · Tokenization · POS Tagging · NER · Sentiment Analysis · Expert System Architecture · Robotics</div>
+      <div class="unit-footer"><span class="unit-go">Open guide →</span><span class="unit-tag hot">🔥 NLP — 2 Consecutive Years</span></div>
+    </a>
+    <a class="unit-card" href="pyq.html" style="border-color:rgba(245,158,11,.3);">
+      <div class="unit-num" style="color:var(--upred)">Solved PYQs</div>
+      <div class="unit-name">Previous Year Questions — Fully Solved</div>
+      <div class="unit-topics">2025 · 2024 · 2023 · 2022 · 2019 · A* worked step-by-step · Game trees with alpha-beta traced · Bayesian numericals</div>
+      <div class="unit-footer"><span class="unit-go" style="color:var(--upred)">Open PYQs →</span><span class="unit-tag mid">📋 5 Papers</span></div>
+    </a>
+  </div>
+</div>
+
+<!-- PYQ QUICK-PICK -->
+<div class="section-wrap">
+  <div class="section-head"><h2>Solved Previous Year Papers</h2></div>
+  <div class="pyq-card-grid">
+    <a class="pyq-card" href="pyq.html#2025">
+      <div class="pyq-year-badge">LATEST · 2025</div>
+      <div class="pyq-title">2025</div>
+      <div class="pyq-code">6E7105 · May 2025 · AID/CS/IT/CAI</div>
+      <div class="pyq-tags">
+        <span class="pyq-tag">A* vs Greedy</span><span class="pyq-tag">Supervised vs Unsup</span>
+        <span class="pyq-tag">Minimax+Alpha-Beta</span><span class="pyq-tag">NLP Steps</span><span class="pyq-tag">FOL Theorem Proving</span>
+      </div>
+      <div class="pyq-go">Open solved paper →</div>
+    </a>
+    <a class="pyq-card" href="pyq.html#2024">
+      <div class="pyq-year-badge">2024</div>
+      <div class="pyq-title">2024</div>
+      <div class="pyq-code">6E7105 · 2024 · CS/IT/AID/CAI</div>
+      <div class="pyq-tags">
+        <span class="pyq-tag">A* Optimality Proof</span><span class="pyq-tag">Game Tree+Minimax</span>
+        <span class="pyq-tag">CSP+Map Colouring</span><span class="pyq-tag">NLP+Issues</span><span class="pyq-tag">Supervised vs Unsup</span>
+      </div>
+      <div class="pyq-go">Open solved paper →</div>
+    </a>
+    <a class="pyq-card" href="pyq.html#2023">
+      <div class="pyq-year-badge">2023</div>
+      <div class="pyq-title">2023</div>
+      <div class="pyq-code">6E7105 · July 2023 · CS/IT/AID/CAI</div>
+      <div class="pyq-tags">
+        <span class="pyq-tag">A* + AO*</span><span class="pyq-tag">Game Tree</span>
+        <span class="pyq-tag">Bayesian Network</span><span class="pyq-tag">Supervised+Unsup</span><span class="pyq-tag">NLP Steps</span>
+      </div>
+      <div class="pyq-go">Open solved paper →</div>
+    </a>
+    <a class="pyq-card" href="pyq.html#2022">
+      <div class="pyq-year-badge">2022</div>
+      <div class="pyq-title">2022</div>
+      <div class="pyq-code">6E1555 · Jun 2022 · IT</div>
+      <div class="pyq-tags">
+        <span class="pyq-tag">Alpha-Beta Modifications</span><span class="pyq-tag">Expert System</span>
+        <span class="pyq-tag">Bayesian Network</span><span class="pyq-tag">A* Algorithm</span><span class="pyq-tag">Hill Climbing</span>
+      </div>
+      <div class="pyq-go">Open solved paper →</div>
+    </a>
+  </div>
+</div>
+
+<!-- ══════ UNIT 1 CONTENT ══════ -->
+<div class="section-wrap">
+  <div class="sec-header"><span class="sec-num">U1</span><h2 class="sec-title">What is Artificial Intelligence?</h2></div>
+
+  <div class="theory-block">
+    <h3>Definition of AI — Four Approaches</h3>
+    <p><span class="hl-v">Artificial Intelligence</span> is the science and engineering of making intelligent machines that can think, reason, learn, and act like humans. AI is not one single thing — researchers define it differently based on what goal they pursue:</p>
+    <div class="layman">AI is like teaching a machine to do things that normally require human brainpower — like recognising your face, translating languages, playing chess, driving a car, or diagnosing diseases. You're not giving the machine a fixed set of rules — you're teaching it to figure things out on its own, just like humans do.</div>
+    <table class="comp-table">
+      <tr><th>Definition</th><th>Goal</th><th>Standard/Test</th><th>Example</th></tr>
+      <tr><td><strong>Thinking Humanly</strong></td><td>Model human cognitive processes</td><td>Cognitive science models</td><td>Neural networks, decision trees</td></tr>
+      <tr><td><strong>Thinking Rationally</strong></td><td>Use logic to derive conclusions</td><td>Laws of thought (Aristotle)</td><td>Theorem provers, prolog</td></tr>
+      <tr><td><strong>Acting Humanly</strong></td><td>Behave indistinguishably from humans</td><td>Turing Test</td><td>Chatbots, robots</td></tr>
+      <tr><td><strong>Acting Rationally</strong></td><td>Take best possible action to achieve goal</td><td>Rational agent model</td><td>Chess programs, self-driving cars</td></tr>
+    </table>
+    <div class="tip-box trick">
+      <div class="tip-icon">⚡</div>
+      <div class="tip-content">
+        <div class="tip-title">Exam Trick — "4 Approaches" Memory Aid</div>
+        <p>Think of a 2×2 grid: Rows = "Thinking vs Acting", Columns = "Humanly vs Rationally". RTU exam usually asks for the Turing Test (Acting Humanly) and Rational Agent (Acting Rationally). Modern AI focuses on rational agents — not on mimicking humans but on achieving goals optimally.</p>
+      </div>
+    </div>
+    <h3>The Turing Test</h3>
+    <p>Proposed by Alan Turing (1950), the <span class="hl-v">Turing Test</span> asks: can a machine fool a human interrogator (via text-only conversation) into thinking it is also human? If yes for 70% of judges over 5 minutes, the machine passes. A machine that passes would need: Natural Language Processing, Knowledge Representation, Reasoning, and Learning capabilities.</p>
+  </div>
+
+  <div class="theory-block">
+    <h3>Task Domains of AI (RTU 2019)</h3>
+    <p>AI is applied across many domains. Knowing these helps answer "applications of AI" type questions:</p>
+    <ul>
+      <li><strong>Mundane tasks:</strong> Natural language (translation, summarisation), perception (vision, speech), locomotion (robot movement), common sense reasoning</li>
+      <li><strong>Formal tasks:</strong> Games (chess, Go, poker), mathematics (theorem proving, calculus)</li>
+      <li><strong>Expert tasks:</strong> Medical diagnosis, financial analysis, engineering design, scientific discovery</li>
+    </ul>
+  </div>
+
+  <!-- PRODUCTION SYSTEMS -->
+  <div class="theory-block">
+    <h3 class="orange">Production Systems — Foundation of AI Problem Solving (RTU 2019)</h3>
+    <p>A <span class="hl-o">production system</span> is a model of computation that uses rules (if-then productions) to process and transform data. It is one of the earliest AI architectures — used in early expert systems and still relevant today.</p>
+    <div class="layman">A production system is like a flowchart made of "IF condition THEN action" rules. Your AI keeps checking: does the current situation match any rule? If yes, apply the rule and update the situation. Keep repeating until the goal is reached. MYCIN (medical diagnosis AI from the 1970s) was built this way.</div>
+    <div class="fbox">
+      <span class="flbl">Three Elements of a Production System</span>
+      <div class="fl">1. DATABASE (Working Memory): Current state of the problem — facts and partial solutions</div>
+      <div class="fl">2. PRODUCTION RULES: Set of condition-action pairs (IF &lt;condition&gt; THEN &lt;action&gt;)</div>
+      <div class="fl">3. CONTROL STRATEGY: Decides which rule to apply when multiple rules match (conflict resolution)</div>
+      <div class="fn">Control strategies: Breadth-first, Depth-first, Best-first, Means-ends analysis</div>
+    </div>
+    <h4>Characteristics of Production Systems</h4>
+    <ul>
+      <li><strong>Modularity:</strong> Each rule is independent — easy to add, remove, or modify rules without affecting others.</li>
+      <li><strong>Uniformity:</strong> All knowledge is represented as rules in the same format.</li>
+      <li><strong>Natural expressions:</strong> Rules express knowledge in a readable IF-THEN format.</li>
+      <li><strong>Separability:</strong> Knowledge (rules) is separate from control (the inference engine).</li>
+      <li><strong>Explanability:</strong> The system can explain its reasoning by showing which rules fired.</li>
+    </ul>
+  </div>
+
+  <!-- INTELLIGENT AGENT -->
+  <div class="sec-header" style="margin-top:40px"><span class="sec-num">U2</span><h2 class="sec-title">Intelligent Agents — The Core of Modern AI</h2></div>
+
+  <div class="theory-block">
+    <h3>What is an Intelligent Agent? (RTU 2023 Q1, 2025 Q1 — CERTAIN 2026)</h3>
+    <p>An <span class="hl-v">Intelligent Agent</span> is any entity that perceives its environment through sensors and acts on that environment through actuators, with the goal of achieving its objectives. An agent is broadly "intelligent" if it uses its perception and built-in knowledge to take goal-directed actions.</p>
+    <div class="layman">An agent is like a person placed in a room. They can see and hear (sensors) and can talk, move, type (actuators). An intelligent agent would figure out how to open the door (goal) using what they see and what they already know. A thermostat is a simple agent. A chess-playing AI is a complex one.</div>
+    <div class="fbox">
+      <span class="flbl">Agent Model</span>
+      <div class="fl">Percept: Everything the agent receives from its environment at any instant</div>
+      <div class="fl">Percept sequence: History of all percepts received so far</div>
+      <div class="fl">Action: What the agent does in response to percepts</div>
+      <div class="fl">Agent function: Maps percept sequence → action: f: P* → A</div>
+      <div class="fl">Agent program: Implementation of the agent function in code</div>
+    </div>
+    <h3>Rational Agent vs Intelligent Agent — RTU Part A Q1 CERTAIN 2026</h3>
+    <p>A <span class="hl-v">Rational Agent</span> selects actions that maximise its expected performance measure, given the percept sequence and built-in knowledge. It does the "right thing" given what it knows.</p>
+    <table class="comp-table">
+      <tr><th>Aspect</th><th>Intelligent Agent</th><th>Rational Agent</th></tr>
+      <tr><td><strong>Definition</strong></td><td>Acts to achieve goals using perception and knowledge</td><td>Selects actions that maximise expected performance measure</td></tr>
+      <tr><td><strong>Focus</strong></td><td>Goal-directedness + adaptability</td><td>Optimality — choosing the BEST action</td></tr>
+      <tr><td><strong>Basis</strong></td><td>Perception + Knowledge + Learning</td><td>Performance measure + Prior knowledge + Percept history + Available actions</td></tr>
+      <tr><td><strong>Scope</strong></td><td>Broader category — includes all rational agents</td><td>Subset of intelligent agents — rational ⊂ intelligent</td></tr>
+      <tr><td><strong>Failure mode</strong></td><td>May not choose optimally — just goal-directed</td><td>Must choose optimally given information — but may not have full info</td></tr>
+      <tr><td><strong>Example</strong></td><td>A robot that wanders until it finds a goal</td><td>A chess AI that always plays the move with highest expected win probability</td></tr>
+    </table>
+    <div class="tip-box trick">
+      <div class="tip-icon">⚡</div>
+      <div class="tip-content">
+        <div class="tip-title">Exam Trick — Intelligent vs Rational (25 words max for Part A)</div>
+        <p><strong>Intelligent agent:</strong> perceives environment through sensors and acts via actuators to achieve goals using knowledge.<br>
+        <strong>Rational agent:</strong> selects the action that maximises its expected performance measure based on percept history and built-in knowledge.<br>
+        Key sentence: "All rational agents are intelligent, but not all intelligent agents are rational."</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h3>PEAS — Describing Agent Environments</h3>
+    <p>Every agent must be specified by its <span class="hl-v">PEAS</span>: Performance measure, Environment, Actuators, Sensors.</p>
+    <table class="comp-table">
+      <tr><th>Agent</th><th>Performance Measure</th><th>Environment</th><th>Actuators</th><th>Sensors</th></tr>
+      <tr><td>Chess player</td><td>Win the game</td><td>Chess board, opponent</td><td>Move pieces</td><td>Board state</td></tr>
+      <tr><td>Medical diagnosis</td><td>Healthy patient, low cost</td><td>Patient, hospital</td><td>Tests, diagnosis report</td><td>Symptoms, test results</td></tr>
+      <tr><td>Self-driving car</td><td>Safe, fast, legal, comfortable</td><td>Roads, traffic, pedestrians</td><td>Steering, brakes, horn</td><td>Cameras, GPS, LIDAR</td></tr>
+      <tr><td>Email spam filter</td><td>Classify spam correctly</td><td>Email inbox</td><td>Flag/delete email</td><td>Email text, headers</td></tr>
+    </table>
+    <h3>Types of Agent Environments</h3>
+    <table class="comp-table">
+      <tr><th>Property</th><th>Values</th><th>Example</th></tr>
+      <tr><td>Observable</td><td>Fully / Partially</td><td>Chess (fully) vs Poker (partially)</td></tr>
+      <tr><td>Number of agents</td><td>Single / Multi</td><td>Puzzle (single) vs Traffic (multi)</td></tr>
+      <tr><td>Deterministic</td><td>Deterministic / Stochastic</td><td>Chess (deterministic) vs Driving (stochastic)</td></tr>
+      <tr><td>Episodes</td><td>Episodic / Sequential</td><td>Spam filter (episodic) vs Chess (sequential)</td></tr>
+      <tr><td>Dynamics</td><td>Static / Dynamic</td><td>Crossword (static) vs Driving (dynamic)</td></tr>
+      <tr><td>Known</td><td>Known / Unknown</td><td>Chess (known rules) vs Exploring new planet</td></tr>
+    </table>
+  </div>
+
+  <div class="theory-block">
+    <h3>Types of Agents — Four Architectures</h3>
+    <ul>
+      <li><strong>Simple Reflex Agent:</strong> Acts only on current percept (ignores history). Uses condition-action rules. Works only if environment is fully observable. Example: thermostat — if temp &lt; threshold, turn on heater.</li>
+      <li><strong>Model-Based Reflex Agent:</strong> Maintains an internal model of the world. Can handle partial observability by tracking state. Example: self-driving car that remembers where other cars were, even when out of sensor range.</li>
+      <li><strong>Goal-Based Agent:</strong> Has explicit goals. Chooses actions that achieve the goal. Uses search and planning. Example: navigation system that finds optimal route to destination.</li>
+      <li><strong>Utility-Based Agent:</strong> Has a utility function that measures how desirable each state is. Chooses actions that maximise expected utility. Example: stock trading AI that maximises expected profit while managing risk.</li>
+    </ul>
+    <div class="tip-box connect">
+      <div class="tip-icon">🔗</div>
+      <div class="tip-content">
+        <div class="tip-title">Connection: Agent Types → Search Algorithms</div>
+        <p>Goal-based agents use <strong>search algorithms</strong> (the topic of Unit 2) to plan a sequence of actions. The search problem is: given a start state, goal state, and available actions, find a sequence of actions that reaches the goal. BFS, DFS, A* are all strategies for goal-based agents to plan. Understanding the agent model makes search algorithms feel intuitive — they're just the "planning engine" inside a goal-based agent.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH INTRO -->
+  <div class="sec-header" style="margin-top:40px"><span class="sec-num">02</span><h2 class="sec-title">Problem Solving by Searching</h2></div>
+
+  <div class="theory-block">
+    <h3>Formulating a Search Problem</h3>
+    <p>Every search problem has five components:</p>
+    <div class="fbox">
+      <span class="flbl">Search Problem — Five Components</span>
+      <div class="fl">1. INITIAL STATE:     Starting configuration (e.g., starting city, initial board layout)</div>
+      <div class="fl">2. ACTIONS:           Set of possible moves from any state</div>
+      <div class="fl">3. TRANSITION MODEL:  Result(s, a) → s' — what state results from action a in state s</div>
+      <div class="fl">4. GOAL TEST:         Is this state the goal? (single goal or set of goal states)</div>
+      <div class="fl">5. PATH COST:         Cost of each path (sum of step costs along the path)</div>
+      <div class="fn">Solution: A sequence of actions from initial state to a goal state | Optimal solution: lowest path cost</div>
+    </div>
+    <div class="layman">A search problem is like a maze. You start at one point (initial state), can move in certain directions (actions), know when you've found the exit (goal test), and want the shortest path (optimal solution). Search algorithms are the strategies for systematically exploring the maze without retracing steps unnecessarily.</div>
+  </div>
+
+  <div class="theory-block">
+    <h3>Water Jug Problem — Classic State Space Search Example (RTU 2019, 2022, 2024)</h3>
+    <p><strong>Problem:</strong> You have a 4-gallon jug (J4) and a 3-gallon jug (J3), both initially empty. Goal: get exactly 2 gallons in J4. You can: fill either jug completely, empty either jug, pour from one jug to the other until source is empty or target is full.</p>
+    <div class="fbox">
+      <span class="flbl">Water Jug — Solution by State Space Search</span>
+      <div class="fl">State: (J4, J3) — gallons in each jug | Initial: (0,0) | Goal: (2,0) or (2,_)</div>
+      <div class="fl">Step 1: (0,0) → Fill J4          → (4,0)</div>
+      <div class="fl">Step 2: (4,0) → Pour J4 into J3   → (1,3)</div>
+      <div class="fl">Step 3: (1,3) → Empty J3          → (1,0)</div>
+      <div class="fl">Step 4: (1,0) → Pour J4 into J3   → (0,1)</div>
+      <div class="fl">Step 5: (0,1) → Fill J4           → (4,1)</div>
+      <div class="fl">Step 6: (4,1) → Pour J4 into J3   → (2,3) ← Goal! 2 gallons in J4</div>
+      <div class="fn">Alternatively: Fill J3 → Pour into J4 → Fill J3 → Pour into J4 (fills it) → Empty J4 → Pour J3 remainder into J4 → Fill J3 → Pour into J4 → (2,_)</div>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h3>Uninformed Search — BFS vs DFS (RTU 2019, 2025 Q1 Part B)</h3>
+    <p><span class="hl-v">Uninformed search</span> (blind search) has no information about how close a state is to the goal — it explores systematically without any guidance. Two fundamental strategies:</p>
+    <table class="comp-table">
+      <tr><th>Property</th><th>BFS (Breadth-First)</th><th>DFS (Depth-First)</th></tr>
+      <tr><td><strong>Data Structure</strong></td><td>Queue (FIFO)</td><td>Stack (LIFO) or recursion</td></tr>
+      <tr><td><strong>Exploration</strong></td><td>Level by level — all nodes at depth d before d+1</td><td>Follow one path as deep as possible, then backtrack</td></tr>
+      <tr><td><strong>Completeness</strong></td><td>✅ Complete (finds solution if it exists)</td><td>❌ Not complete in infinite graphs; ✅ for finite acyclic</td></tr>
+      <tr><td><strong>Optimality</strong></td><td>✅ Optimal for unit-cost steps</td><td>❌ Not optimal (may find suboptimal solution)</td></tr>
+      <tr><td><strong>Time complexity</strong></td><td>O(b^d) — exponential in depth</td><td>O(b^m) — exponential in max depth m</td></tr>
+      <tr><td><strong>Space complexity</strong></td><td>O(b^d) — must store all frontier nodes</td><td>O(b×m) — only stores current path + alternatives</td></tr>
+      <tr><td><strong>Best for</strong></td><td>Finding shortest path; small search spaces</td><td>Deep solutions; memory-limited situations</td></tr>
+      <tr><td><strong>Example</strong></td><td>Finding shortest path in a map</td><td>Solving a maze by exploring one path deeply</td></tr>
+    </table>
+    <div class="fbox">
+      <span class="flbl">BFS vs DFS — Complexity Notation</span>
+      <div class="fl">b = branching factor (average number of children per node)</div>
+      <div class="fl">d = depth of shallowest solution</div>
+      <div class="fl">m = maximum depth of search tree</div>
+      <div class="fl">BFS time: O(b^d) | BFS space: O(b^d) ← memory hog!</div>
+      <div class="fl">DFS time: O(b^m) | DFS space: O(b×m) ← memory efficient!</div>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h3>Iterative Deepening DFS (ID-DFS)</h3>
+    <p><span class="hl-v">Iterative Deepening DFS</span> combines the space efficiency of DFS with the optimality of BFS. It runs DFS to depth limit 0, then 1, then 2, etc., until the solution is found. Nodes near the root are regenerated multiple times, but since trees grow exponentially, the overhead is O(b/(b-1)) ≈ negligible.</p>
+    <div class="fbox">
+      <span class="flbl">ID-DFS Properties</span>
+      <div class="fl">Completeness: ✅ Yes (like BFS)     Optimality: ✅ Yes for unit costs (like BFS)</div>
+      <div class="fl">Time: O(b^d) — same as BFS       Space: O(b×d) — same as DFS!</div>
+      <div class="fn">Best of both worlds — preferred for large search spaces with unknown solution depth</div>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h3>Hill Climbing — Local Search (RTU 2022 Part B)</h3>
+    <p><span class="hl-v">Hill climbing</span> is a local search algorithm that always moves to the neighbour with the best value (highest for maximisation, lowest for minimisation). It does not maintain a search tree — just the current state. Think of it as finding the top of a hill by always stepping upward.</p>
+    <div class="layman">Hill climbing is like being blindfolded on a hilly terrain, trying to reach the summit. You can feel the slope around you. You always step in the direction that goes up. Problem: you might reach a local peak (small hill) thinking it's the summit (global peak), and then you can't see if a taller mountain exists nearby.</div>
+    <h4>Problems with Hill Climbing</h4>
+    <ul>
+      <li><strong>Local maxima:</strong> Reaches a peak that is not the global maximum — all neighbours are worse but the global optimum is elsewhere. Solution: Restart from random states.</li>
+      <li><strong>Plateaux:</strong> Flat region where all neighbours have the same value — no direction to climb. Solution: Random sideways moves (allow horizontal steps).</li>
+      <li><strong>Ridges:</strong> Narrow peak that slopes up but can't be climbed straight — each step goes sideways relative to the ridge. Solution: Multiple simultaneous searches or different move operators.</li>
+    </ul>
+    <div class="tip-box trick">
+      <div class="tip-icon">⚡</div>
+      <div class="tip-content">
+        <div class="tip-title">Hill Climbing — Solutions to Problems (exam favourite)</div>
+        <p>3 problems: local maxima, plateaux, ridges. Solutions: (1) Random restart hill climbing — restart from random states many times, take the best result; (2) Simulated Annealing — accept worse moves sometimes (probabilistically) to escape local maxima; (3) Beam Search — maintain k parallel searches simultaneously. RTU loves asking "what are the problems with hill climbing and how to overcome them?" — memorise these pairs.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h3>Informed Search — Heuristic Function (RTU 2023 Q4, 2024 Q7, 2025 Q2 — CERTAIN 2026)</h3>
+    <p>An <span class="hl-v">informed search</span> uses problem-specific knowledge (a heuristic function) to guide the search toward the goal more efficiently. The heuristic function h(n) estimates the cost from node n to the nearest goal state.</p>
+    <div class="fbox">
+      <span class="flbl">Heuristic Function Properties</span>
+      <div class="fl">h(n) = estimated cost from node n to nearest goal</div>
+      <div class="fl">h(goal) = 0  ← heuristic of goal state is always 0</div>
+      <div class="fl">Admissibility: h(n) ≤ h*(n) for all n  ← never overestimates actual cost</div>
+      <div class="fl">Consistency: h(n) ≤ c(n,a,n') + h(n')  ← triangle inequality</div>
+      <div class="fn">h*(n) = actual cost from n to goal | Admissible heuristic → A* is optimal</div>
+    </div>
+    <p><strong>Example heuristics for 8-puzzle:</strong></p>
+    <ul>
+      <li><strong>h1 — Number of misplaced tiles:</strong> Count tiles not in goal position. Always ≤ actual moves needed. Admissible.</li>
+      <li><strong>h2 — Manhattan distance:</strong> Sum of horizontal + vertical distances for each tile from current to goal position. More informed than h1. Admissible and consistent. h2 ≥ h1 always — h2 dominates h1.</li>
+    </ul>
+    <div class="tip-box trick">
+      <div class="tip-icon">⚡</div>
+      <div class="tip-content">
+        <div class="tip-title">Heuristic — RTU Part A Answer (25 words)</div>
+        <p>"A heuristic function h(n) estimates the cost from node n to the nearest goal. It guides informed search algorithms toward the goal efficiently. An admissible heuristic never overestimates the actual cost — h(n) ≤ h*(n) — guaranteeing A* finds the optimal solution."</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="theory-block">
+    <h3>A* Search Algorithm — CERTAIN Part C Q1 (RTU 2022, 2023, 2024, 2025)</h3>
+    <p><span class="hl-r">A*</span> combines the advantages of Dijkstra's algorithm (guarantees optimal solution) and Greedy Best-First Search (uses heuristic to be efficient). It uses the evaluation function <strong>f(n) = g(n) + h(n)</strong> where g(n) is the actual cost from start to n, and h(n) is the estimated cost from n to goal.</p>
+    <div class="fbox">
+      <span class="flbl">A* Evaluation Function</span>
+      <div class="fl">f(n) = g(n) + h(n)</div>
+      <div class="fl">g(n) = actual cost from start state to node n (exact)</div>
+      <div class="fl">h(n) = estimated cost from n to nearest goal (heuristic)</div>
+      <div class="fl">f(n) = estimated total cost of cheapest solution through n</div>
+      <div class="fn">Compare: Greedy uses f=h (ignores g — fast but not optimal) | UCS uses f=g (ignores h — complete but slow) | A* uses f=g+h (complete + optimal + efficient)</div>
+    </div>
+    <h4>A* Algorithm — Pseudocode (Write this in exam)</h4>
+    <div class="fbox">
+      <span class="flbl">A* Pseudocode</span>
+      <div class="fl">OPEN ← {start_node}  [priority queue sorted by f(n)]</div>
+      <div class="fl">CLOSED ← {}          [set of expanded nodes]</div>
+      <div class="fl">g(start) = 0;  f(start) = h(start)</div>
+      <div class="fl">LOOP:</div>
+      <div class="fl">  if OPEN is empty → return FAILURE (no solution)</div>
+      <div class="fl">  n ← node in OPEN with lowest f(n)  [dequeue]</div>
+      <div class="fl">  if GOAL_TEST(n) → return SOLUTION (path to n)</div>
+      <div class="fl">  add n to CLOSED</div>
+      <div class="fl">  for each successor n' of n:</div>
+      <div class="fl">    g(n') = g(n) + step_cost(n, n')</div>
+      <div class="fl">    f(n') = g(n') + h(n')</div>
+      <div class="fl">    if n' not in OPEN or CLOSED → add to OPEN</div>
+      <div class="fl">    if n' in OPEN and new g(n') is better → update</div>
+    </div>
+    <h4>Proof of Optimality of A* (RTU 2024 Q1 Part C)</h4>
+    <p><strong>Theorem:</strong> If h(n) is admissible, A* always finds the optimal solution.</p>
+    <p><strong>Proof:</strong> Suppose A* finds a suboptimal goal G' with cost C' = g(G') > C* (optimal cost). Let G be the optimal goal. There exists a node n on the optimal path to G that has not been expanded (still in OPEN). Then:</p>
+    <div class="fbox">
+      <div class="fl">f(n) = g(n) + h(n) ≤ g(n) + h*(n) = g*(n) ≤ C*  [since h is admissible]</div>
+      <div class="fl">A* would expand n before G' (since f(n) ≤ C* &lt; C' = f(G'))</div>
+      <div class="fl">Following optimal path from n → G gives cost ≤ C*</div>
+      <div class="fl">So A* would find optimal G, not suboptimal G'. Contradiction! ∴ A* is optimal. ■</div>
+    </div>
+    <h4>A* vs Greedy Best-First Search (RTU 2025 Q1 Part C)</h4>
+    <table class="comp-table">
+      <tr><th>Property</th><th>Greedy Best-First</th><th>A* Search</th></tr>
+      <tr><td>Evaluation function</td><td>f(n) = h(n) only</td><td>f(n) = g(n) + h(n)</td></tr>
+      <tr><td>Completeness</td><td>❌ Not complete</td><td>✅ Complete</td></tr>
+      <tr><td>Optimality</td><td>❌ Not optimal</td><td>✅ Optimal (with admissible h)</td></tr>
+      <tr><td>Speed</td><td>Faster (ignores past cost)</td><td>Slightly slower (considers g)</td></tr>
+      <tr><td>Risk</td><td>Can go into infinite loops</td><td>Never revisits if consistent h</td></tr>
+    </table>
+  </div>
+
+  <div class="theory-block">
+    <h3>Constraint Satisfaction Problems (CSP) — RTU 2023 B-Q2, 2024 C-Q2, 2025 A-Q3</h3>
+    <p>A <span class="hl-v">CSP</span> is a special class of search problem where a solution must satisfy constraints. Instead of finding a path, we find an assignment of values to variables that satisfies all constraints.</p>
+    <div class="fbox">
+      <span class="flbl">Three Components of a CSP (RTU 2025 Q3 Part A — CERTAIN)</span>
+      <div class="fl">1. Variables: X₁, X₂, …, Xₙ  — what we want to assign values to</div>
+      <div class="fl">2. Domains: D₁, D₂, …, Dₙ  — possible values for each variable</div>
+      <div class="fl">3. Constraints: C — specifications of allowable value combinations</div>
+      <div class="fn">Solution: A complete assignment where all variables have values and all constraints are satisfied</div>
+    </div>
+    <p><strong>Map Colouring CSP example (RTU 2024 Part C Q2):</strong> Color a map so no two adjacent regions have the same colour.</p>
+    <ul>
+      <li>Variables: regions (WA, NT, SA, Q, NSW, V, T)</li>
+      <li>Domain: {Red, Green, Blue} for each region</li>
+      <li>Constraint: No two adjacent regions share a colour (e.g., WA ≠ NT, WA ≠ SA, NT ≠ SA, etc.)</li>
+    </ul>
+    <p><strong>Cryptarithmetic (RTU 2023 B-Q2): SEND + MORE = MONEY</strong></p>
+    <p>Variables: S,E,N,D,M,O,R,Y (each a distinct digit 0-9, S≠0, M≠0). Constraint: the addition is arithmetically correct. Solved by backtracking — assign a digit to each letter, check constraints, backtrack if violated.</p>
+  </div>
+
+  <!-- PYQ SECTION FOR UNIT 1 -->
+  <div class="pyq-section">
+    <div class="pyq-header">📝 RTU PYQs — Unit 1 &amp; 2 (Intro + Search)</div>
+    <div class="pyq-item">
+      <div class="pyq-q-text">Q. What is the difference between intelligent agent and rational agent?</div>
+      <div class="pyq-meta"><span>2023 Part A Q1 · 2025 Part A Q1 · 2 marks ⭐⭐⭐</span><span class="topic-tag">Intelligent vs Rational Agent</span><span class="pred-tag">🔮 CERTAIN 2026 Part A Q1</span></div>
+      <button class="pyq-toggle" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="answer-content"><div class="pyq-answer">
+        <strong>Intelligent Agent:</strong> Any entity that perceives its environment through sensors and acts upon that environment through actuators to achieve its objectives, using perception and knowledge to take goal-directed actions.<br><br>
+        <strong>Rational Agent:</strong> An agent that selects the action that maximises its expected performance measure, based on the percept sequence received so far and built-in prior knowledge. Rationality = doing the "right thing" given information available.<br><br>
+        <strong>Key Difference:</strong> All rational agents are intelligent, but not all intelligent agents are rational. A rational agent must OPTIMISE — choose the best action; an intelligent agent only needs to be goal-directed. Rational agents are a subset: they are intelligent agents with an additional optimality criterion based on a well-defined performance measure.
+      </div></div>
+    </div>
+    <div class="pyq-item">
+      <div class="pyq-q-text">Q. What is the role of heuristic function in informed search?</div>
+      <div class="pyq-meta"><span>2023 Q4 · 2024 Q7 · 2025 Q2 · 2 marks ⭐⭐⭐</span><span class="topic-tag">Heuristic Function</span><span class="pred-tag">🔮 CERTAIN 2026</span></div>
+      <button class="pyq-toggle" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="answer-content"><div class="pyq-answer">
+        A <strong>heuristic function h(n)</strong> provides an estimate of the cost from node n to the nearest goal state, used to guide the search toward the goal more efficiently.<br><br>
+        <strong>Role in informed search:</strong><br>
+        1. <strong>Direction guidance:</strong> Tells the search which nodes are "promising" — nodes with low h(n) are explored first.<br>
+        2. <strong>Efficiency:</strong> Dramatically reduces the number of nodes explored compared to uninformed search.<br>
+        3. <strong>Optimality guarantee:</strong> An admissible heuristic (h(n) ≤ h*(n), never overestimates) guarantees A* finds the optimal solution.<br><br>
+        <strong>Examples:</strong> For 8-puzzle — h1 = number of misplaced tiles (admissible); h2 = Manhattan distance (admissible, more informed). For route finding — straight-line distance to goal (admissible since actual road distance ≥ straight-line).
+      </div></div>
+    </div>
+    <div class="pyq-item">
+      <div class="pyq-q-text">Q. Explain the differences between BFS and DFS algorithms with the help of an example.</div>
+      <div class="pyq-meta"><span>2019 Part 1 · 2025 Part B Q1 · 4 marks ⭐⭐</span><span class="topic-tag">BFS vs DFS</span><span class="pred-tag">🔮 HIGH 2026 Part B Q1</span></div>
+      <button class="pyq-toggle" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="answer-content"><div class="pyq-answer">
+        <strong>BFS (Breadth-First Search):</strong> Explores nodes level by level using a Queue (FIFO). Explores all nodes at depth d before exploring depth d+1. Complete and optimal for unit-cost steps. Space: O(b^d) — memory intensive.<br><br>
+        <strong>DFS (Depth-First Search):</strong> Explores one branch fully before backtracking using a Stack (LIFO). Goes as deep as possible first. Not complete (infinite graphs), not optimal. Space: O(b×m) — memory efficient.<br><br>
+        <strong>Example — Graph with nodes A,B,C,D,E,F:</strong><br>
+        Tree: A → {B,C}; B → {D,E}; C → {F}<br>
+        BFS order: A, B, C, D, E, F (level by level)<br>
+        DFS order: A, B, D, E, C, F (depth first, backtrack)<br><br>
+        <strong>Comparison Table:</strong><br>
+        Feature | BFS | DFS<br>
+        Structure | Queue | Stack<br>
+        Completeness | ✅ Yes | ❌ Not always<br>
+        Optimal | ✅ (unit cost) | ❌ No<br>
+        Space | O(b^d) | O(bm)<br>
+        Best for | Shortest path | Memory-limited search
+      </div></div>
+    </div>
+    <div class="pyq-item">
+      <div class="pyq-q-text">Q. Discuss A* algorithm with the advantage over best first search procedure.</div>
+      <div class="pyq-meta"><span>2022 Part B Q6 · 4–10 marks ⭐⭐⭐</span><span class="topic-tag">A* Algorithm</span><span class="pred-tag">🔮 CERTAIN 2026 Part C Q1</span></div>
+      <button class="pyq-toggle" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="answer-content"><div class="pyq-answer">
+        <strong>A* Algorithm:</strong> A best-first search that uses f(n) = g(n) + h(n) to evaluate nodes.<br>
+        g(n) = actual cost from start to n<br>
+        h(n) = heuristic estimate from n to goal<br>
+        f(n) = estimated total cost through n<br><br>
+        <strong>Algorithm:</strong><br>
+        1. Put start node in OPEN with f(start) = h(start)<br>
+        2. Dequeue node n with lowest f(n) from OPEN<br>
+        3. If n is goal → return solution path<br>
+        4. Expand n: for each successor n', compute g(n') = g(n) + c; f(n') = g(n') + h(n')<br>
+        5. Add n' to OPEN if not already there (or update if better path found)<br>
+        6. Move n to CLOSED; go to step 2<br><br>
+        <strong>Advantage over Greedy (Best-First) Search:</strong><br>
+        Greedy uses only f = h — fast but not optimal, not complete. Can go into loops.<br>
+        A* uses f = g + h — considers the past cost (g) AND future estimate (h). With admissible h, A* is COMPLETE and OPTIMAL. Always finds the shortest path, not just a path toward the goal.
+      </div></div>
+    </div>
+    <div class="pyq-item">
+      <div class="pyq-q-text">Q. What are Constraint Satisfaction Problems? Trace the CSP procedure for EAT + THAT = APPLE.</div>
+      <div class="pyq-meta"><span>2023 Part B Q2 · 4 marks ⭐⭐</span><span class="topic-tag">CSP Cryptarithmetic</span><span class="pred-tag">🔮 HIGH 2026</span></div>
+      <button class="pyq-toggle" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="answer-content"><div class="pyq-answer">
+        <strong>CSP Definition:</strong> A problem defined by (1) Variables X₁…Xₙ, (2) Domains D₁…Dₙ, (3) Constraints — all variables must be assigned values from their domains that satisfy all constraints. Solution = complete consistent assignment.<br><br>
+        <strong>EAT + THAT = APPLE — Cryptarithmetic CSP:</strong><br>
+        Variables: E, A, T, H, P, L (each a distinct digit 0–9)<br>
+        Constraints: E≠0, T≠0, A≠0 (leading digits non-zero), all letters distinct, and the addition must hold numerically.<br><br>
+        Column-wise analysis (right to left):<br>
+        T + T = E (mod 10) → 2T ≡ E mod 10<br>
+        A + A + carry₁ = L (mod 10)<br>
+        E + H + carry₂ = P (mod 10)<br>
+        (carry) = A (the A in APPLE's thousands place)<br><br>
+        Using backtracking: try T=5 → E=0 (but E=0 invalid if leading); try T=6 → E=2; A=8 → L = 2×8+c1; continue until valid assignment found.<br><br>
+        <strong>Solving method:</strong> Apply arc consistency + backtracking. For each variable, try values from domain, check constraints, backtrack if no valid assignment exists.
+      </div></div>
+    </div>
+  </div>
+</div><!-- /page-wrap -->
+
+<!-- ══════ PREDICTED PAPER 2026 ══════ -->
+<div class="predicted-section">
+  <div class="pred-inner">
+    <div class="pred-badge">🔮 AI-Powered Analysis — Cross-referenced with DIP 2026, ML 2026, CAO 2026 Papers</div>
+    <div class="pred-sec-title">Predicted Paper — AI 2026</div>
+    <div class="pred-sec-sub">BASED ON 5-YEAR AI PYQ ANALYSIS (2019–2025) + 2026 DIP, ML &amp; CAO PAPER PATTERNS</div>
+    <p class="pred-intro">Deep analysis of 5 AI papers (2019–2025) reveals three iron-clad anchors: A* search has appeared in Part C Q1 in 2023, 2024, and 2025 — three consecutive years. Supervised vs Unsupervised appeared in Part C in 2023, 2024, and 2025. Minimax + Alpha-Beta has appeared in 4 of 5 papers. The 2026 DIP/ML/CAO papers confirmed RTU's rotation pattern — topics absent in 2025 return in 2026 (alpha-beta pruning condition, intelligent agent Q1).</p>
+    <div class="disc-box">
+      <span style="font-size:18px;flex-shrink:0;margin-top:2px;">⚠️</span>
+      <p>Predictions are based on historical patterns. Actual paper may differ. Use this to prioritise study time — do not skip unpredicted topics entirely.</p>
+    </div>
+
+    <div class="pred-grid">
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📝 Part A — 2 marks (Q1)</div>
+          <div class="pred-q">Differentiate between intelligent agent and rational agent.</div>
+          <div class="pred-reason">Appeared at Part A Q1 in 2023 and again at Q1 in 2025 — same topic, same slot, alternating years. 2026 is their confirmed return year. Strongest Part A prediction.</div>
+          <span class="pred-conf high">CERTAIN — alternating 2023/2025 pattern</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <p><strong>Intelligent Agent:</strong> Any entity that perceives its environment via sensors and acts via actuators to achieve goals using knowledge and perception. Broader category — includes any goal-directed agent.</p>
+          <p><strong>Rational Agent:</strong> Selects actions that maximise its expected performance measure given the percept history and prior knowledge. Rational = choosing the optimal action.</p>
+          <div class="pred-fbox">
+            <div class="fl">Key: Rational ⊂ Intelligent | All rational agents are intelligent; not vice versa</div>
+            <div class="fl">Intelligent agent: goal-directed + perception + knowledge</div>
+            <div class="fl">Rational agent: performance measure + prior knowledge + percept history + optimal action</div>
+            <div class="fn">Example: A chess robot is both intelligent AND rational (it chooses optimal moves). A thermostat is intelligent but not necessarily rational — it just applies rules without optimising.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📝 Part A — 2 marks (Q2)</div>
+          <div class="pred-q">What is the role of heuristic function in informed search?</div>
+          <div class="pred-reason">Appeared at Q4 in 2023, Q7 in 2024, Q2 in 2025 — THREE CONSECUTIVE YEARS. Shifting slots confirms RTU locks in this topic. The 2026 DIP paper confirmed topics in 3+ consecutive Part A papers remain.</div>
+          <span class="pred-conf high">CERTAIN — 3 consecutive years</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <p>A <strong>heuristic function h(n)</strong> estimates the cost from node n to the nearest goal state. It guides informed search toward promising directions efficiently.</p>
+          <div class="pred-fbox">
+            <div class="fl">Role: Guides search toward the goal without exploring every node</div>
+            <div class="fl">Admissibility: h(n) ≤ h*(n) → guarantees A* finds optimal solution</div>
+            <div class="fl">Examples: 8-puzzle: h1=misplaced tiles (admissible); h2=Manhattan distance (admissible, better)</div>
+            <div class="fn">Without h: uniform-cost search (explores all equal-cost paths) | With h: A* efficiently finds optimal path</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📝 Part A — 2 marks (Q3)</div>
+          <div class="pred-q">List the three main components of a Constraint Satisfaction Problem (CSP).</div>
+          <div class="pred-reason">CSP components appeared at Part A Q3 in 2025 as a new topic. CSP also appeared in Part B 2023 and Part C 2024. RTU is reinforcing CSP across parts — Part A definition continues in 2026.</div>
+          <span class="pred-conf high">HIGH confidence</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <p>A <strong>CSP</strong> is defined by three components:</p>
+          <div class="pred-fbox">
+            <div class="fl">1. Variables: X₁, X₂, …, Xₙ  — entities to be assigned values</div>
+            <div class="fl">2. Domains: D₁, D₂, …, Dₙ  — set of possible values for each variable</div>
+            <div class="fl">3. Constraints: C  — conditions specifying allowable value combinations</div>
+            <div class="fn">Example — Map Colouring: Variables = regions; Domains = {Red, Green, Blue}; Constraint = no adjacent regions same colour</div>
+          </div>
+          <p><strong>Solution:</strong> Complete assignment (all variables assigned) that is consistent (all constraints satisfied). Method: Backtracking search with constraint propagation.</p>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📝 Part A — 2 marks (Q4)</div>
+          <div class="pred-q">What is alpha-beta pruning? What is the main condition required for cutoff?</div>
+          <div class="pred-reason">Alpha-beta appeared at Q2 in 2022, Q10 in 2023, Q9 in 2024 — three consecutive years — then ABSENT in 2025. CAO and DIP 2026 confirmed topics absent after 3+ consecutive appearances return. Exact 2024 phrasing likely.</div>
+          <span class="pred-conf high">VERY HIGH — overdue after 1-year absence</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <p><strong>Alpha-Beta Pruning</strong> is an optimisation of the Minimax algorithm that eliminates branches in a game tree that cannot affect the final decision, reducing the number of nodes evaluated.</p>
+          <div class="pred-fbox">
+            <div class="fl">α (alpha) = best value MAX can guarantee from this point up the tree</div>
+            <div class="fl">β (beta)  = best value MIN can guarantee from this point up the tree</div>
+            <div class="fl">Cutoff condition for MIN node: prune when β ≤ α (MAX above has better option)</div>
+            <div class="fl">Cutoff condition for MAX node: prune when α ≥ β (MIN above has better option)</div>
+            <div class="fl">Best-case complexity: O(b^(d/2))  ← half the depth → same result as minimax!</div>
+            <div class="fn">Intuition: "If you've already found that MAX can get at least 5, there's no point exploring a branch where MIN can force the value to 3."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📝 Part A — 2 marks (Q5)</div>
+          <div class="pred-q">Define Universal and Existential quantifiers in First Order Logic with examples.</div>
+          <div class="pred-reason">Quantifiers appeared at Part A Q8 in 2023 and Q8 in 2025 — same slot, alternating years. Mirrors the intelligent agent Q1 pattern. 2026 = their return year. CERTAIN.</div>
+          <span class="pred-conf high">CERTAIN — alternating 2023/2025 at Q8 slot</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <div class="pred-fbox">
+            <div class="fl">Universal quantifier ∀x: "For ALL values of x, the predicate holds"</div>
+            <div class="fl">Example: ∀x(Human(x) → Mortal(x)) = "All humans are mortal"</div>
+            <div class="fl">∀x P(x) is TRUE if P(x) is true for every possible x in the domain</div>
+            <div class="fl">Existential quantifier ∃x: "There EXISTS at least one x for which the predicate holds"</div>
+            <div class="fl">Example: ∃x(Student(x) ∧ Passed(x)) = "Some student passed"</div>
+            <div class="fl">∃x P(x) is TRUE if P(x) is true for at least one x in the domain</div>
+            <div class="fn">Negation: ¬∀xP(x) = ∃x¬P(x)  |  ¬∃xP(x) = ∀x¬P(x)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📝 Part A — 2 marks (Q6)</div>
+          <div class="pred-q">Define Modus Ponens rule in propositional logic.</div>
+          <div class="pred-reason">Modus Ponens appeared at Q6 in 2024. Truth table construction appeared at Q5 in 2025. These two close topics alternate in the Q5-Q6 slot. Modus Ponens is due for 2026.</div>
+          <span class="pred-conf high">HIGH confidence</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <p><strong>Modus Ponens</strong> (Latin: "mode that affirms") is the most fundamental inference rule in propositional logic.</p>
+          <div class="pred-fbox">
+            <div class="fl">Rule: If P is true AND (P → Q) is true, then Q must be true</div>
+            <div class="fl">Notation: {P, P→Q} ⊢ Q</div>
+            <div class="fl">Example:</div>
+            <div class="fl">  P1: "If it is raining, the ground is wet." (P → Q)</div>
+            <div class="fl">  P2: "It is raining." (P)</div>
+            <div class="fl">  Conclusion: "Therefore, the ground is wet." (Q)</div>
+            <div class="fn">Modus Ponens is used in forward chaining — start from known facts, apply rules, derive new facts</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📝 Part A — 2 marks (Q7)</div>
+          <div class="pred-q">What are Neural Networks? State their key applications in AI.</div>
+          <div class="pred-reason">Neural Networks appeared at Part A Q10 in 2024 and Q7 in 2025 — two consecutive years. The 2026 DIP paper confirmed topics in two consecutive Part A years remain in 2026.</div>
+          <span class="pred-conf high">VERY HIGH — 2 consecutive years</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <p><strong>Neural Networks</strong> are computational models inspired by biological neurons — interconnected processing units (nodes) arranged in layers that learn by adjusting connection weights.</p>
+          <div class="pred-fbox">
+            <div class="fl">Structure: Input layer → Hidden layer(s) → Output layer</div>
+            <div class="fl">Each neuron: sum = Σ(wᵢ × xᵢ) + bias; output = activation_function(sum)</div>
+            <div class="fl">Learning: Backpropagation — adjust weights to minimise error using gradient descent</div>
+          </div>
+          <p><strong>Applications:</strong> Image recognition (ResNet), Speech recognition (Siri, Alexa), Natural Language Processing (ChatGPT), Medical diagnosis, Game playing (AlphaGo), Autonomous driving.</p>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📝 Part A — 2 marks (Q8)</div>
+          <div class="pred-q">What is probability theory? Why is it needed in AI?</div>
+          <div class="pred-reason">Probability theory appeared at Q5 in 2023 and Q5 in 2024 — same slot, two consecutive years — then absent from Part A 2025 (appeared only indirectly). Skip-year pattern means it returns in 2026.</div>
+          <span class="pred-conf high">VERY HIGH — returns after 1-year absence</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <p><strong>Probability theory</strong> is the mathematical framework for quantifying uncertainty, where each event has a probability P(A) ∈ [0,1] representing its likelihood of occurring.</p>
+          <div class="pred-fbox">
+            <div class="fl">P(A) ∈ [0,1]  | P(True) = 1 | P(False) = 0</div>
+            <div class="fl">Sum rule: P(A ∨ B) = P(A) + P(B) − P(A ∧ B)</div>
+            <div class="fl">Conditional: P(A|B) = P(A ∧ B) / P(B)</div>
+          </div>
+          <p><strong>Why needed in AI:</strong> AI agents face incomplete, noisy, or uncertain information. Probability lets agents reason and make rational decisions under uncertainty. Bayesian networks, probabilistic inference, and reinforcement learning all rely on probability theory.</p>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📝 Part A — 2 marks (Q9)</div>
+          <div class="pred-q">What is supervised learning? Differentiate from unsupervised learning.</div>
+          <div class="pred-reason">Supervised vs unsupervised at Part A appeared in 2022 Q5 and 2024 Q8 — alternating years. Also dominated Part C 2023-2025. Part A definition is a natural companion to Part C treatment. HIGH for 2026 Part A.</div>
+          <span class="pred-conf high">HIGH confidence</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <div class="pred-fbox">
+            <div class="fl">Supervised:   Uses labeled training data (X, Y pairs) | Learns f(X)→Y</div>
+            <div class="fl">              Tasks: Classification (spam/not-spam), Regression (house price)</div>
+            <div class="fl">              Examples: Decision Tree, SVM, Neural Networks (with labels)</div>
+            <div class="fl">Unsupervised: Uses unlabeled data | Finds hidden structure</div>
+            <div class="fl">              Tasks: Clustering (K-means), Dimensionality Reduction (PCA)</div>
+            <div class="fl">              Examples: K-means, DBSCAN, Autoencoders</div>
+            <div class="fn">Key difference: Supervised has a teacher (labels); Unsupervised discovers patterns independently</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📝 Part A — 2 marks (Q10)</div>
+          <div class="pred-q">What is an expert system? Name its main components.</div>
+          <div class="pred-reason">Expert system appeared at Q4 in 2022 and Q4 in 2024 — alternating years (absent 2023, 2025). The alternating pattern means 2026 is its return year. CAO 2026 confirmed anchor topics never fully leave Part A.</div>
+          <span class="pred-conf high">HIGH — alternating 2022/2024 returns 2026</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <p>An <strong>expert system</strong> is an AI program that emulates the decision-making ability of a human expert in a specific domain.</p>
+          <div class="pred-fbox">
+            <div class="fl">Five main components:</div>
+            <div class="fl">1. Knowledge Base: Domain-specific facts and rules (IF-THEN rules)</div>
+            <div class="fl">2. Inference Engine: Applies forward/backward chaining to derive conclusions</div>
+            <div class="fl">3. User Interface: Allows non-experts to interact with the system</div>
+            <div class="fl">4. Explanation Facility: Justifies the system's conclusions ("why?", "how?")</div>
+            <div class="fl">5. Knowledge Acquisition Subsystem: Allows experts to update the knowledge base</div>
+            <div class="fn">Examples: MYCIN (medical diagnosis), DENDRAL (chemistry), R1/XCON (computer configuration)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART B -->
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📋 Part B — 4 marks (Q1)</div>
+          <div class="pred-q">Explain the differences between BFS and DFS with a suitable example.</div>
+          <div class="pred-reason">BFS vs DFS appeared at Part B Q1 in 2025. This Part B Q1 position was previously "informed vs uninformed" (2023 Q1). Fresh introduction in 2025 means it stays in 2026.</div>
+          <span class="pred-conf high">HIGH confidence</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <p><strong>BFS</strong> uses a Queue (FIFO). Explores level by level. <strong>DFS</strong> uses a Stack (LIFO). Explores depth-first.</p>
+          <div class="pred-fbox">
+            <div class="fl">Example Tree: A → {B,C}; B → {D,E}; C → {F,G}</div>
+            <div class="fl">BFS: A → B,C → D,E,F,G  (level by level)</div>
+            <div class="fl">DFS: A → B → D (backtrack) → E (backtrack) → C → F (backtrack) → G</div>
+            <div class="fl">─────────────────────────────────────────</div>
+            <div class="fl">Property  | BFS        | DFS</div>
+            <div class="fl">Complete  | Yes        | Not in infinite graphs</div>
+            <div class="fl">Optimal   | Yes (unit) | No</div>
+            <div class="fl">Time      | O(b^d)     | O(b^m)</div>
+            <div class="fl">Space     | O(b^d)     | O(bm) ← advantage!</div>
+            <div class="fn">Iterative Deepening DFS = best of both: BFS optimality + DFS space efficiency</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📋 Part B — 4 marks (Q2)</div>
+          <div class="pred-q">Compare forward chaining and backward chaining used in expert systems with examples.</div>
+          <div class="pred-reason">Forward vs backward chaining appeared at Part B Q3 in 2023 and Part B Q2 in 2025 — two consecutive appearances in adjacent slots. This is the most consistent Part B topic. 2026 is its return year.</div>
+          <span class="pred-conf high">VERY HIGH — alternating 2023/2025</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <div class="pred-fbox">
+            <div class="fl">FORWARD CHAINING (data-driven):</div>
+            <div class="fl">  Start from known facts → apply rules → derive new facts → repeat until goal</div>
+            <div class="fl">  Strategy: Bottom-up, breadth-first</div>
+            <div class="fl">  Example: You know "It rained" (fact). Rule: "If rains → grass wet". Apply → know "grass wet".</div>
+            <div class="fl">  Best for: When facts are known upfront, exploring all consequences</div>
+            <div class="fl">─────────────────────────────────────────</div>
+            <div class="fl">BACKWARD CHAINING (goal-driven):</div>
+            <div class="fl">  Start from goal → find rules that conclude it → prove their premises → recurse</div>
+            <div class="fl">  Strategy: Top-down, depth-first</div>
+            <div class="fl">  Example: Goal = "Pass exam". Rule: "Study hard → pass exam". Sub-goal: "Study hard?"</div>
+            <div class="fl">  Best for: When goal is specific; only relevant rules are triggered</div>
+            <div class="fn">In chess: Backward (work back from checkmate) is better — search space is well-defined near goal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📋 Part B — 4 marks (Q3)</div>
+          <div class="pred-q">What are CSPs? Trace the CSP procedure for the cryptarithmetic problem EAT + THAT = APPLE.</div>
+          <div class="pred-reason">CSP cryptarithmetic appeared at Part B Q2 in 2023. CSP moved to Part C as map colouring in 2024. Absent from Part B in 2024 and 2025. RTU topics shift back to Part B after a cycle — CSP returns.</div>
+          <span class="pred-conf high">HIGH confidence</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <p><strong>CSP</strong> = (Variables, Domains, Constraints). Solution = complete, consistent assignment.</p>
+          <p><strong>EAT + THAT = APPLE:</strong></p>
+          <div class="pred-fbox">
+            <div class="fl">Variables: E, A, T, H, P, L (each digit 0–9, all distinct)</div>
+            <div class="fl">Constraints: E≠0, T≠0, A≠0 (leading digits), all letters unique</div>
+            <div class="fl">Column analysis (right to left):</div>
+            <div class="fl">Units:     T + T = E (mod 10)  + carry c1</div>
+            <div class="fl">Tens:      A + A + c1 = L (mod 10) + carry c2</div>
+            <div class="fl">Hundreds:  E + H + c2 = P (mod 10) + carry c3</div>
+            <div class="fl">Thousands: (carry) = A  (thousands digit of APPLE)</div>
+            <div class="fl">Backtracking: Try T=5 → E=0 (leading, invalid) | Try T=6 → E=2; A must ≠ 0,2,6; Try A=8: L = 16+c1 mod 10 ...</div>
+            <div class="fn">Method: Apply constraint propagation at each step; backtrack when no valid value exists</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📋 Part B — 4 marks (Q4)</div>
+          <div class="pred-q">Explain Bayesian networks with a suitable example.</div>
+          <div class="pred-reason">Bayesian topics: Bayesian networks in 2024 Part B Q4 and Q6 (two questions!), Bayes theorem in 2025 Part B Q3. Now a confirmed permanent Part B anchor. Either phrasing valid for 2026.</div>
+          <span class="pred-conf high">VERY HIGH — Part B anchor since 2024</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <p>A <strong>Bayesian Network</strong> is a directed acyclic graph (DAG) where nodes represent random variables and directed edges represent conditional dependencies between them.</p>
+          <div class="pred-fbox">
+            <div class="fl">Example — Disease Diagnosis Network:</div>
+            <div class="fl">  Flu (F) → Fever (Fe), Cough (C)</div>
+            <div class="fl">  P(F) = 0.01  (prior probability of flu)</div>
+            <div class="fl">  P(Fe|F)=0.9, P(Fe|¬F)=0.1  (CPT for Fever)</div>
+            <div class="fl">  P(C|F)=0.8,  P(C|¬F)=0.05  (CPT for Cough)</div>
+            <div class="fl">  Joint: P(F,Fe,C) = P(F) × P(Fe|F) × P(C|F)</div>
+          </div>
+          <p><strong>Inference:</strong> Given "Fever=True", update belief about Flu using Bayes theorem: P(F|Fe) = P(Fe|F)×P(F) / P(Fe). This is "probabilistic inference" — reasoning from symptoms to disease.</p>
+          <p><strong>Conditional independence:</strong> In the network, Fever and Cough are conditionally independent GIVEN Flu — knowing Flu renders them independent.</p>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📋 Part B — 4 marks (Q5)</div>
+          <div class="pred-q">Write a short note on Artificial Neural Networks. How are they used for learning?</div>
+          <div class="pred-reason">ANN appeared at Part B Q6 in 2023 and Q5 in 2024 — two consecutive years. Absent from Part B 2025 (moved to Part A Q7). CAO 2026 confirmed topics shifting from Part B to Part A return to Part B next year.</div>
+          <span class="pred-conf high">HIGH — returns after 1-year shift</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <p>An <strong>Artificial Neural Network (ANN)</strong> is a computational model inspired by biological neurons in the brain. It consists of layers of interconnected nodes (artificial neurons) that process information.</p>
+          <div class="pred-fbox">
+            <div class="fl">Architecture: Input Layer → Hidden Layer(s) → Output Layer</div>
+            <div class="fl">Neuron: output = activation(Σ(wᵢ × xᵢ) + bias)</div>
+            <div class="fl">Activation functions: Sigmoid σ(x)=1/(1+e⁻ˣ), ReLU max(0,x), Tanh</div>
+            <div class="fl">Learning: Forward pass → compute error (loss) → Backpropagation → update weights</div>
+            <div class="fl">Weight update: w ← w − α × ∂Loss/∂w  (gradient descent)</div>
+            <div class="fn">α = learning rate | ∂Loss/∂w = gradient computed via chain rule</div>
+          </div>
+          <p><strong>Applications:</strong> Image recognition (CNNs), NLP (Transformers/BERT), Speech synthesis, Game playing (AlphaGo/AlphaZero).</p>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📋 Part B — 4 marks (Q6)</div>
+          <div class="pred-q">Explain constants, variables, predicates, and functions in FOL. Convert: "All humans are mortal."</div>
+          <div class="pred-reason">FOL conversion appeared at Part B Q6 in 2025. Propositional vs FOL at Q5 in 2023 and Q2 in 2024. These close topics share Part B Q5-Q6 slot and alternate. FOL elements + conversion is the 2026 prediction.</div>
+          <span class="pred-conf high">HIGH confidence</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <div class="pred-fbox">
+            <div class="fl">Constants: Fixed objects — Tom, Mary, 5, Paris</div>
+            <div class="fl">Variables: Stand for any object — x, y, z (quantified by ∀ or ∃)</div>
+            <div class="fl">Predicates: Properties/relations — Human(x), Loves(x,y), Greater(x,y)</div>
+            <div class="fl">Functions: Map objects to objects — FatherOf(Tom), Max(x,y)</div>
+            <div class="fl">─────────────────────────────────────────</div>
+            <div class="fl">Convert "All humans are mortal":</div>
+            <div class="fl">  Universal: ∀x (Human(x) → Mortal(x))</div>
+            <div class="fl">  "For all x, if x is human then x is mortal"</div>
+            <div class="fl">Convert "Some students passed":</div>
+            <div class="fl">  Existential: ∃x (Student(x) ∧ Passed(x))</div>
+          </div>
+          <p><strong>FOL vs Propositional Logic:</strong> Propositional logic uses atoms (P, Q, R) with no internal structure. FOL allows objects (constants/variables), predicates over objects, and quantifiers — much more expressive.</p>
+        </div>
+      </div>
+
+      <!-- PART C -->
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📖 Part C — 10 marks (Q1)</div>
+          <div class="pred-q">Write the A* algorithm. Using an example, explain how A* is more effective than Greedy Best-First Search. Give the proof of optimality of A*.</div>
+          <div class="pred-reason">A* appeared at Part C Q1 in 2023, 2024, AND 2025 — THREE CONSECUTIVE YEARS in the same slot. This is the single most certain prediction. 2026 will use new graph/h-values but the same method is MANDATORY.</div>
+          <span class="pred-conf high">CERTAIN — 3 consecutive years at Part C Q1</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Full Model Answer</button>
+        <div class="pred-answer">
+          <p><strong>A* Algorithm — Introduction:</strong> A* combines g(n) (actual past cost) with h(n) (estimated future cost) via f(n) = g(n) + h(n). It is complete and optimal when h is admissible.</p>
+          <div class="pred-fbox">
+            <div class="fl">PSEUDOCODE:</div>
+            <div class="fl">OPEN ← {start};  g(start)=0;  f(start)=h(start);  CLOSED ← {}</div>
+            <div class="fl">LOOP:</div>
+            <div class="fl">  if OPEN empty → FAILURE</div>
+            <div class="fl">  n ← min_f(OPEN);  OPEN ← OPEN \ {n}</div>
+            <div class="fl">  if GOAL(n) → return path_to(n)</div>
+            <div class="fl">  CLOSED ← CLOSED ∪ {n}</div>
+            <div class="fl">  for each successor n' of n:</div>
+            <div class="fl">    g(n') = g(n) + cost(n,n');  f(n') = g(n') + h(n')</div>
+            <div class="fl">    if n' ∉ OPEN ∪ CLOSED → add to OPEN</div>
+            <div class="fl">    elif new g(n') better → update in OPEN</div>
+          </div>
+          <p><strong>A* vs Greedy:</strong> Greedy f = h only → fast but can miss optimal path. A* f = g+h → explores efficiently AND guarantees optimal solution. Greedy may go "downhill" into a local minimum; A* always tracks actual cost to prevent this.</p>
+          <p><strong>Proof of Optimality:</strong> Assume h admissible (h(n) ≤ h*(n)). Suppose A* returns suboptimal goal G' with cost C' &gt; C*. Let G be optimal goal; n = frontier node on optimal path to G. Then f(n) = g(n) + h(n) ≤ g*(n) + h*(n) = C* &lt; C' = f(G'). So A* expands n before G', and following the optimal path from n reaches G with cost ≤ C*. Contradiction. ∴ A* is optimal. ■</p>
+          <p><strong>[DRAW: Example graph with 5-6 nodes, h-values labeled, showing A* step table: node, g, h, f, OPEN, CLOSED]</strong></p>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📖 Part C — 10 marks (Q2)</div>
+          <div class="pred-q">Apply Minimax algorithm to the given game tree. Then apply Alpha-Beta pruning and show pruned nodes. Compare nodes evaluated in both cases.</div>
+          <div class="pred-reason">Minimax + Alpha-Beta appeared in Part C 2022, 2023, 2025 and Part B 2024 — 4 of 5 papers. A game tree diagram will be provided. CERTAIN for 2026.</div>
+          <span class="pred-conf high">CERTAIN — 4 of 5 papers</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Full Model Answer</button>
+        <div class="pred-answer">
+          <p><strong>Minimax Algorithm:</strong> Used in two-player zero-sum games. MAX tries to maximise the value; MIN tries to minimise it. Terminal node values are given; back-propagate by alternating MAX and MIN.</p>
+          <div class="pred-fbox">
+            <div class="fl">MINIMAX(n, is_max):</div>
+            <div class="fl">  if terminal(n): return utility(n)</div>
+            <div class="fl">  if is_max: return max over children of MINIMAX(child, false)</div>
+            <div class="fl">  if is_min: return min over children of MINIMAX(child, true)</div>
+          </div>
+          <p><strong>Alpha-Beta Pruning:</strong> Add α (best MAX guaranteed) and β (best MIN guaranteed) parameters. Prune when α ≥ β.</p>
+          <p><strong>Worked Example (2025 game tree):</strong> A(MAX) → B(MIN), C(MIN); B → D(MAX), E(MAX); C → F(MAX), G(MAX); Terminals H,I at D: -1,4; J,K at E: 2,6; L,M at F: -3,-5; N,O at G: 0,7.</p>
+          <div class="pred-fbox">
+            <div class="fl">Minimax: D=max(-1,4)=4; E=max(2,6)=6; B=min(4,6)=4</div>
+            <div class="fl">         F=max(-3,-5)=-3; G=max(0,7)=7; C=min(-3,7)=-3</div>
+            <div class="fl">         A=max(4,-3)=4 ← optimal move: choose B</div>
+            <div class="fl">Alpha-Beta: Process B first → α=4 at A. Now check C: F=-3 → β=-3 ≤ α=4 → PRUNE G!</div>
+            <div class="fl">Minimax: 9 nodes | Alpha-Beta: 7 nodes (G's children pruned)</div>
+          </div>
+          <p><strong>[DRAW the tree with: MAX at top (A), MIN level (B,C), MAX level (D,E,F,G), terminal values. Show α/β values at each node during alpha-beta, cross out pruned branches.]</strong></p>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📖 Part C — 10 marks (Q3)</div>
+          <div class="pred-q">Explain the steps in NLP. Provide examples of tokenization, POS tagging, NER, and sentiment analysis. Discuss one real-world NLP application.</div>
+          <div class="pred-reason">NLP steps appeared at Part C Q4 in 2024 and Part C Q4 in 2025 — TWO CONSECUTIVE YEARS in the SAME SLOT. The 2026 DIP paper confirmed this pattern means retention. NLP is CERTAIN for Part C.</div>
+          <span class="pred-conf high">VERY HIGH — 2 consecutive years Part C Q4</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Full Model Answer</button>
+        <div class="pred-answer">
+          <p><strong>NLP (Natural Language Processing)</strong> enables computers to understand, interpret, and generate human language.</p>
+          <div class="pred-fbox">
+            <div class="fl">Step 1 — Morphological Analysis: Break words into morphemes (roots, prefixes, suffixes)</div>
+            <div class="fl">  "running" → "run" + "ing" | "unhappy" → "un" + "happy"</div>
+            <div class="fl">Step 2 — Syntactic Analysis (Parsing): Parse sentence structure (parse tree / grammar)</div>
+            <div class="fl">  "The cat sat on the mat" → [NP: The cat] [VP: sat [PP: on [NP: the mat]]]</div>
+            <div class="fl">Step 3 — Semantic Analysis: Extract meaning (word sense disambiguation)</div>
+            <div class="fl">  "I saw a bat" → is "bat" animal or cricket bat? Context resolves.</div>
+            <div class="fl">Step 4 — Pragmatic Analysis: Understand intent (beyond literal meaning)</div>
+            <div class="fl">  "Can you pass the salt?" → actual request, not ability question</div>
+            <div class="fl">Step 5 — Discourse Integration: Maintain context across sentences</div>
+            <div class="fl">  "John ate an apple. He liked it." → resolve "He"=John, "it"=apple</div>
+          </div>
+          <p><strong>Specific NLP Techniques:</strong></p>
+          <ul>
+            <li><strong>Tokenization:</strong> Split text into words/tokens. "Hello world!" → ["Hello", "world", "!"]</li>
+            <li><strong>POS Tagging:</strong> Label each word with part of speech. "The(DT) cat(NN) runs(VBZ) fast(RB)"</li>
+            <li><strong>NER (Named Entity Recognition):</strong> Identify entities. "Barack Obama(PERSON) visited Paris(LOCATION) in 2009(DATE)"</li>
+            <li><strong>Sentiment Analysis:</strong> Determine emotional tone. "This movie is amazing!" → Positive (score: 0.95)</li>
+          </ul>
+          <p><strong>Real-world application — Google Translate:</strong> Uses NLP pipeline (tokenize → parse → semantic analysis → pragmatic interpretation) + Neural Machine Translation (NMT) to translate between 100+ languages. Each step above is applied to source text, then translated meaning is generated in target language syntax.</p>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📖 Part C — 10 marks (Q4)</div>
+          <div class="pred-q">Explain Supervised and Unsupervised Learning. Key differences with examples. Advantages and limitations of both.</div>
+          <div class="pred-reason">Appeared at Part C Q4 in 2023, Part C Q5 in 2024, Part C Q2 in 2025 — THREE CONSECUTIVE YEARS. AI's other iron-clad anchor alongside A*. CERTAIN regardless of question number.</div>
+          <span class="pred-conf high">CERTAIN — 3 consecutive years</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Full Model Answer</button>
+        <div class="pred-answer">
+          <p><strong>Supervised Learning:</strong> Uses labeled training data (input-output pairs). Learns a mapping f(X) → Y. The "supervisor" (label) provides correct answers during training.</p>
+          <div class="pred-fbox">
+            <div class="fl">Training data: {(x₁,y₁), (x₂,y₂), ..., (xₙ,yₙ)} where yᵢ = correct label</div>
+            <div class="fl">Goal: Learn f: X → Y such that f(x) ≈ y for new unseen x</div>
+            <div class="fl">Classification: Y = discrete class (spam/not-spam, cat/dog)</div>
+            <div class="fl">Regression: Y = continuous value (house price, temperature)</div>
+            <div class="fl">Algorithms: Decision Tree, SVM, k-NN, Neural Networks, Logistic Regression</div>
+          </div>
+          <p><strong>Unsupervised Learning:</strong> No labels — finds hidden structure in data without guidance.</p>
+          <div class="pred-fbox">
+            <div class="fl">Training data: {x₁, x₂, ..., xₙ} — no labels yᵢ</div>
+            <div class="fl">Goal: Find patterns, clusters, or compact representations</div>
+            <div class="fl">Clustering: Group similar points (K-means, DBSCAN)</div>
+            <div class="fl">Dimensionality reduction: PCA, Autoencoders</div>
+            <div class="fl">Association rules: Market Basket Analysis (Apriori)</div>
+          </div>
+          <div class="pred-fbox">
+            <div class="fl">Comparison Table:</div>
+            <div class="fl">Property    | Supervised        | Unsupervised</div>
+            <div class="fl">Labels      | Required          | Not needed</div>
+            <div class="fl">Goal        | Predict output    | Find structure</div>
+            <div class="fl">Accuracy    | Measurable        | Hard to measure</div>
+            <div class="fl">Cost        | High (labeling)   | Low</div>
+            <div class="fl">Examples    | Email spam filter | Customer segmentation</div>
+            <div class="fl">Advantage   | High accuracy     | No expensive labeling</div>
+            <div class="fl">Limitation  | Expensive labels  | Ambiguous results</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📖 Part C — 10 marks (Q5)</div>
+          <div class="pred-q">What is a Bayesian Network? How is it used for representing uncertainty? Explain exact inference. (OR FOL Theorem Proving)</div>
+          <div class="pred-reason">Bayesian Network appeared in Part C 2022 and 2023 — then absent 2024 and 2025. A two-year absence makes it strongly overdue. FOL theorem proving appeared as brand-new in 2025 Q5 — new topics sometimes repeat.</div>
+          <span class="pred-conf high">HIGH — Bayesian Network 2-year absence = overdue</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Full Model Answer</button>
+        <div class="pred-answer">
+          <p><strong>Bayesian Network</strong> is a probabilistic graphical model — a Directed Acyclic Graph (DAG) where nodes are random variables and edges represent conditional dependencies.</p>
+          <div class="pred-fbox">
+            <div class="fl">Nodes: Random variables (Flu, Fever, Cough)</div>
+            <div class="fl">Edges: A → B means A directly influences B (causal direction)</div>
+            <div class="fl">Each node has a CPT (Conditional Probability Table)</div>
+            <div class="fl">Joint distribution: P(X₁,...,Xₙ) = ∏ P(Xᵢ | Parents(Xᵢ))</div>
+          </div>
+          <p><strong>Example Network — Burglar Alarm:</strong></p>
+          <p>Nodes: Burglary (B), Earthquake (E), Alarm (A), JohnCalls (J), MaryCalls (M). Edges: B→A, E→A, A→J, A→M.</p>
+          <div class="pred-fbox">
+            <div class="fl">P(B)=0.001, P(E)=0.002</div>
+            <div class="fl">P(A|B,E)=0.95; P(A|B,¬E)=0.94; P(A|¬B,E)=0.29; P(A|¬B,¬E)=0.001</div>
+            <div class="fl">Query: P(B|J=T, M=T) — probability of burglary given both called</div>
+            <div class="fl">Use Bayes rule + marginalization over unobserved variables (A, E)</div>
+          </div>
+          <p><strong>FOL Theorem Proving (Alternative — 2025 Q5 style):</strong></p>
+          <p>KB: ∀x(Cat(x)→Animal(x)), ∀x(Animal(x)→Living(x)), ∀x(Living(x)∧Friendly(x)→Pet(x)), Cat(Tom), Friendly(Tom). Prove: Pet(Tom).</p>
+          <p>Step 1: Cat(Tom) + rule 1 → Animal(Tom). Step 2: Animal(Tom) + rule 2 → Living(Tom). Step 3: Living(Tom) ∧ Friendly(Tom) + rule 3 → Pet(Tom). ∎</p>
+        </div>
+      </div>
+
+    </div><!-- /pred-grid -->
+
+    <div class="prep-box">
+      <h3>✅ Quick Preparation Strategy — AI 2026</h3>
+      <p><strong>CERTAIN (must prepare completely with diagrams):</strong> A* algorithm — pseudocode, step-by-step trace on any graph with OPEN/CLOSED tables, proof of optimality (3 consecutive Part C Q1 years). Minimax + Alpha-Beta — trace both on given game tree, count pruned nodes (4 of 5 papers). Supervised vs Unsupervised — comparison table + examples + advantages/limitations (3 consecutive Part C years). NLP steps — all 5 stages with sentence examples + tokenization/POS/NER/sentiment (2 consecutive Part C Q4 years). Forward vs Backward chaining — data-driven vs goal-driven with examples (Part B alternating 2023/2025).<br><br>
+      <strong>HIGH confidence (Part B/A):</strong> Bayesian networks — DAG, CPT, chain rule, inference (2-year absence = overdue). ANN — layers, weights, activation, backpropagation (2 consecutive Part A). Expert systems — 5 components (alternating 2022/2024). CSP — 3 components + cryptarithmetic/map-colouring (shifting across parts). BFS vs DFS — queue vs stack, complexity comparison (Part B 2025).<br><br>
+      <strong>Part A (25 words max each):</strong> Intelligent vs Rational agent (CERTAIN), heuristic function role (CERTAIN), ∀ and ∃ quantifiers with examples (CERTAIN), alpha-beta pruning condition α≥β (VERY HIGH), neural networks + applications (VERY HIGH), probability theory need in AI (VERY HIGH), CSP 3 components (HIGH), modus ponens (HIGH), supervised vs unsupervised (HIGH), expert system + components (HIGH).</p>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="index.html">🏠 Home</a>
+    <a href="unit3.html">♟️ U3: Game</a>
+    <a href="unit4.html">🧠 U4: Knowledge</a>
+    <a href="unit5.html">📊 U5: Learning</a>
+    <a href="unit6.html">💬 U6: NLP</a>
+    <a href="pyq.html" style="color:var(--upred)">📋 Solved PYQs</a>
+  </div>
+  © 2026 Mahansh Gaur · AI RTU Study Guide · 6E7105 / 6CAI4-05 · Educational use only.
+</footer>
+
+<script>
+function toggle(btn){
+  const ans=btn.nextElementSibling;
+  if(ans.classList.contains('open')){ans.classList.remove('open');btn.textContent=btn.textContent.replace('▲','▼');}
+  else{ans.classList.add('open');btn.textContent=btn.textContent.replace('▼','▲');}
+}
+function togglePred(btn){
+  const ans=btn.nextElementSibling;
+  if(ans.classList.contains('open')){ans.classList.remove('open');btn.textContent=btn.textContent.replace('▲','▼');}
+  else{ans.classList.add('open');btn.textContent=btn.textContent.replace('▼','▲');}
+}
+</script>
+</body>
+</html>
