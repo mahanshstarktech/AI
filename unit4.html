@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Unit 4 — Knowledge & Reasoning | RTU Exam Prep</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap');
+:root {
+  --bg:#050d10;--surface:#0c1e28;--surface2:#102534;
+  --border:#1a3545;--border2:#0e2030;
+  --ai:#a78bfa;--ai2:#c4b5fd;
+  --u1:#22d3ee;--u2:#f97316;--u3:#ef4444;--u4:#a78bfa;--u5:#10b981;--u6:#3b82f6;
+  --upred:#f59e0b;--gold:#fbbf24;--text:#dde8f2;--dim:#3a5868;--dim2:#6090a8;
+  --mono:'JetBrains Mono',monospace;--head:'Fraunces',serif;--body:'Outfit',sans-serif;
+  --sidebar-w:290px;--content-max:1400px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:19px;}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.82;overflow-x:hidden;}
+@media(min-width:1400px){html{font-size:20px;}}
+@media(min-width:1800px){html{font-size:21px;}}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+/* NAV */
+.topnav{position:sticky;top:0;z-index:100;background:rgba(5,13,16,.96);backdrop-filter:blur(24px);border-bottom:1px solid var(--border2);padding:0 28px;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;}
+.topnav::-webkit-scrollbar{display:none;}
+.tnlabel{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ai);padding:15px 14px 15px 0;border-right:1px solid var(--border);margin-right:8px;white-space:nowrap;flex-shrink:0;}
+.tnlink{font-family:var(--mono);font-size:12px;padding:8px 14px;border-radius:6px;text-decoration:none;color:var(--dim2);white-space:nowrap;flex-shrink:0;transition:all .18s;border:1px solid transparent;}
+.tnlink:hover{color:var(--text);background:var(--surface2);}
+.tnlink.active{color:var(--ai);background:rgba(167,139,250,.1);border-color:rgba(167,139,250,.3);}
+.tnlink.pyq{color:var(--upred);background:rgba(245,158,11,.07);border-color:rgba(245,158,11,.22);}
+.tnlink.pred{color:var(--upred);background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.35);font-weight:600;}
+
+/* CREDIT */
+.credit-band{background:#060e14;border-bottom:1px solid var(--border2);padding:11px 32px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;}
+.credit-text{font-family:var(--mono);font-size:12px;color:var(--dim2);}
+.credit-text span{color:var(--ai);font-weight:600;}
+.credit-link{font-family:var(--mono);font-size:11px;padding:4px 14px;border-radius:5px;border:1px solid var(--border);color:var(--dim2);text-decoration:none;transition:all .2s;}
+.credit-link:hover{border-color:var(--ai);color:var(--ai);}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:64px 5vw 56px;background:var(--bg);}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(167,139,250,.09) 1px,transparent 1px),radial-gradient(circle,rgba(34,211,238,.04) 1px,transparent 1px);background-size:44px 44px,88px 88px;background-position:0 0,22px 22px;animation:dotDrift 30s linear infinite;}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 10% 50%,rgba(167,139,250,.09) 0%,transparent 65%),radial-gradient(ellipse 45% 50% at 85% 15%,rgba(34,211,238,.05) 0%,transparent 60%);pointer-events:none;}
+@keyframes dotDrift{0%{transform:translate(0,0);}100%{transform:translate(44px,44px);}}
+.hero-inner{position:relative;z-index:1;max-width:var(--content-max);margin:0 auto;}
+.hero-tag{font-family:var(--mono);font-size:12px;color:var(--ai);letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.hero-dot{width:8px;height:8px;border-radius:50%;background:var(--ai);box-shadow:0 0 14px var(--ai);animation:blink 2.5s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
+.hero h1{font-family:var(--head);font-weight:800;font-size:clamp(34px,5.5vw,72px);line-height:1.02;color:#fff;letter-spacing:-1.5px;margin-bottom:18px;}
+.hero h1 span{color:var(--ai);}
+.hero h1 em{color:var(--u1);font-style:normal;}
+.hero-sub{color:var(--dim2);font-size:clamp(16px,1.6vw,20px);max-width:700px;line-height:1.8;margin-bottom:22px;}
+.hero-badges{display:flex;gap:8px;flex-wrap:wrap;}
+.badge{font-family:var(--mono);font-size:12px;padding:5px 14px;border-radius:5px;border:1px solid;}
+.badge-v{color:var(--ai);border-color:rgba(167,139,250,.35);background:rgba(167,139,250,.08);}
+.badge-r{color:var(--u3);border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.08);}
+.badge-c{color:var(--u1);border-color:rgba(34,211,238,.35);background:rgba(34,211,238,.08);}
+.badge-g{color:var(--u5);border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.08);}
+.badge-gold{color:var(--upred);border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.08);}
+
+/* LAYOUT */
+.layout{display:flex;max-width:100%;}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);min-width:var(--sidebar-w);padding:28px 18px;border-right:1px solid var(--border);position:sticky;top:44px;height:calc(100vh - 44px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent;flex-shrink:0;}
+.sidebar::-webkit-scrollbar{width:4px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+.sidebar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.sidebar-title{font-family:var(--mono);font-size:10px;color:var(--ai);letter-spacing:2px;text-transform:uppercase;}
+.sidebar-close{display:none;background:none;border:1px solid var(--border);border-radius:4px;color:var(--dim2);cursor:pointer;padding:2px 9px;font-family:var(--mono);font-size:11px;}
+.nav-item{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:7px;cursor:pointer;font-family:var(--head);font-size:14px;font-weight:600;color:var(--dim2);transition:all .2s;margin-bottom:3px;text-decoration:none;line-height:1.3;}
+.nav-item:hover,.nav-item.active{background:var(--surface2);color:var(--text);}
+.nav-item.active{color:var(--ai);border-left:2px solid var(--ai);padding-left:10px;}
+.nav-imp{margin-left:auto;font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:3px;background:var(--surface2);white-space:nowrap;}
+.nav-imp.high{color:var(--u3);}
+.nav-imp.med{color:var(--upred);}
+.sidebar-toggle{display:none;position:fixed;bottom:22px;right:22px;z-index:1000;width:52px;height:52px;border-radius:50%;background:var(--ai);border:none;cursor:pointer;font-size:22px;color:#fff;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(167,139,250,.45);transition:transform .2s;}
+.sidebar-toggle:hover{transform:scale(1.1);}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:98;backdrop-filter:blur(3px);}
+.sidebar-overlay.visible{display:block;}
+
+/* CONTENT */
+.content{flex:1;padding:44px clamp(24px,4vw,80px);max-width:calc(100% - var(--sidebar-w));overflow-x:hidden;min-width:0;}
+
+/* SECTION */
+.section{margin-bottom:80px;scroll-margin-top:64px;}
+.section-header{display:flex;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:14px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.section-num{font-family:var(--mono);font-size:12px;color:var(--ai);background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.3);padding:5px 10px;border-radius:5px;min-width:40px;text-align:center;}
+.section-title{font-family:var(--head);font-size:clamp(22px,2.8vw,30px);font-weight:800;color:#fff;}
+
+/* THEORY */
+.theory-block{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px 34px;margin-bottom:22px;}
+.theory-block h3{font-family:var(--head);font-size:clamp(18px,2vw,22px);font-weight:700;color:var(--ai);margin-bottom:14px;}
+.theory-block h3.orange{color:var(--u2);}
+.theory-block h3.red{color:var(--u3);}
+.theory-block h3.green{color:var(--u5);}
+.theory-block h3.cyan{color:var(--u1);}
+.theory-block p{margin-bottom:14px;font-size:1rem;line-height:1.88;}
+.theory-block p:last-child{margin-bottom:0;}
+.theory-block ul,.theory-block ol{padding-left:24px;margin:12px 0;}
+.theory-block li{margin-bottom:9px;font-size:1rem;line-height:1.78;}
+h4{font-family:var(--head);font-size:1.05rem;font-weight:700;color:var(--text);margin:18px 0 10px;}
+
+/* LAYMAN */
+.layman{background:rgba(167,139,250,.06);border:1px solid rgba(167,139,250,.2);border-left:3px solid var(--ai);border-radius:8px;padding:16px 20px;font-family:var(--mono);font-size:.78rem;color:#ddd6fe;margin:14px 0;line-height:1.75;}
+.layman::before{content:'💬 LAYMAN: ';color:var(--ai);font-weight:700;font-size:.8rem;}
+
+/* FORMULA */
+.fbox{background:#030c14;border:1px solid rgba(34,211,238,.22);border-left:3px solid var(--u1);border-radius:9px;padding:18px 22px;margin:18px 0;font-family:var(--mono);font-size:.78rem;color:#67e8f9;overflow-x:auto;line-height:1.7;}
+.fbox .flbl{font-size:.65rem;color:var(--dim);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;display:block;}
+.fbox .fl{color:#a5f3fc;font-size:.82rem;}
+.fbox .fn{color:var(--dim2);font-size:.73rem;margin-top:8px;display:block;font-style:italic;}
+
+/* TIP BOXES */
+.tip-box{border-radius:9px;padding:18px 20px;margin:16px 0;display:flex;gap:14px;}
+.tip-box.trick{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.25);}
+.tip-box.validate{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.25);}
+.tip-box.connect{background:rgba(167,139,250,.07);border:1px solid rgba(167,139,250,.25);}
+.tip-box.warning{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.25);}
+.tip-box.pred-tip{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.25);}
+.tip-icon{font-size:21px;flex-shrink:0;margin-top:3px;}
+.tip-content{flex:1;}
+.tip-title{font-family:var(--head);font-size:.8rem;font-weight:700;margin-bottom:5px;text-transform:uppercase;letter-spacing:1px;}
+.tip-box.trick .tip-title{color:var(--gold);}
+.tip-box.validate .tip-title{color:var(--u5);}
+.tip-box.connect .tip-title{color:var(--ai);}
+.tip-box.warning .tip-title{color:var(--u3);}
+.tip-box.pred-tip .tip-title{color:var(--upred);}
+.tip-content p{font-size:.88rem;color:var(--text);margin:0;line-height:1.75;}
+
+/* TABLES */
+.comp-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.88rem;display:block;overflow-x:auto;}
+.comp-table th{background:var(--surface2);padding:12px 16px;text-align:left;font-family:var(--head);font-weight:700;color:var(--u1);border-bottom:1px solid var(--border);white-space:nowrap;}
+.comp-table td{padding:11px 16px;border-bottom:1px solid var(--border);vertical-align:top;}
+.comp-table tr:last-child td{border-bottom:none;}
+.comp-table tr:hover td{background:var(--surface2);}
+
+/* DIAGRAM */
+.diagram-wrap{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px;margin:18px 0;text-align:center;overflow-x:auto;}
+.diagram-cap{font-family:var(--mono);font-size:.72rem;color:var(--dim2);margin-top:12px;}
+
+/* PYQ */
+.pyq-section{background:#060f18;border:1px solid rgba(245,158,11,.25);border-radius:12px;padding:24px 28px;margin-top:26px;}
+.pyq-header{font-family:var(--head);font-size:1rem;font-weight:700;color:var(--upred);margin-bottom:18px;}
+.pyq-item{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:18px 20px;margin-bottom:16px;}
+.pyq-q-text{font-family:var(--head);font-size:1rem;font-weight:700;color:#fff;margin-bottom:6px;line-height:1.45;}
+.pyq-meta{font-family:var(--mono);font-size:.68rem;color:var(--dim2);margin-bottom:12px;display:flex;gap:12px;flex-wrap:wrap;}
+.topic-tag{background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.25);color:var(--ai);padding:2px 9px;border-radius:4px;font-family:var(--mono);font-size:.68rem;}
+.pred-tag{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);color:var(--upred);padding:2px 9px;border-radius:4px;font-family:var(--mono);font-size:.68rem;}
+.pyq-answer{font-size:.93rem;line-height:1.85;}
+.pyq-toggle{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:7px 16px;cursor:pointer;font-family:var(--mono);font-size:.73rem;color:var(--upred);margin-top:12px;transition:all .2s;}
+.pyq-toggle:hover{background:var(--upred);color:#000;}
+.answer-content{display:none;margin-top:16px;}
+.answer-content.open{display:block;}
+
+/* PRED BANNER */
+.pred-banner{background:linear-gradient(135deg,rgba(245,158,11,.09),rgba(245,158,11,.03));border:1px solid rgba(245,158,11,.35);border-left:3px solid var(--upred);border-radius:9px;padding:14px 18px;margin:16px 0;font-family:var(--mono);font-size:.78rem;color:var(--upred);display:flex;gap:12px;align-items:flex-start;}
+.pred-banner .pb-icon{flex-shrink:0;font-size:18px;}
+.pred-banner .pb-text{line-height:1.7;}
+
+/* HIGHLIGHTS */
+.hl-v{color:var(--ai);font-weight:600;}
+.hl-o{color:var(--u2);font-weight:600;}
+.hl-r{color:var(--u3);font-weight:600;}
+.hl-g{color:var(--u5);font-weight:600;}
+.hl-c{color:var(--u1);font-weight:600;}
+code{font-family:var(--mono);background:var(--surface2);padding:2px 7px;border-radius:4px;font-size:.78rem;color:var(--u4);}
+
+/* PREDICTED PAPER SECTION */
+.predicted-section{background:linear-gradient(135deg,rgba(5,13,16,1) 0%,rgba(167,139,250,.04) 100%);border-top:1px solid rgba(167,139,250,.2);border-bottom:1px solid rgba(167,139,250,.2);}
+.pred-inner{max-width:var(--content-max);margin:0 auto;padding:64px clamp(20px,4vw,80px);}
+.pred-badge-top{display:inline-block;font-family:var(--mono);font-size:.78rem;color:var(--upred);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);padding:5px 14px;border-radius:5px;margin-bottom:14px;}
+.pred-sec-title{font-family:var(--head);font-size:clamp(22px,3vw,34px);font-weight:800;color:#fff;margin-bottom:6px;}
+.pred-sec-sub{font-family:var(--mono);font-size:.72rem;color:var(--dim2);letter-spacing:1px;margin-bottom:14px;}
+.pred-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:24px;}
+.pred-card{background:var(--surface);border:1px solid rgba(245,158,11,.2);border-radius:12px;border-top:3px solid var(--upred);overflow:hidden;}
+.pred-card-head{padding:20px 22px 14px;}
+.pred-part{font-family:var(--mono);font-size:.68rem;color:var(--dim2);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.pred-q{font-family:var(--head);font-size:1rem;font-weight:700;color:#fff;line-height:1.4;margin-bottom:8px;}
+.pred-reason{font-size:.84rem;color:var(--dim2);line-height:1.7;margin-bottom:10px;}
+.pred-conf{font-family:var(--mono);font-size:.7rem;padding:3px 10px;border-radius:4px;display:inline-block;margin-bottom:14px;}
+.pred-conf.high{color:var(--u3);background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);}
+.pred-conf.med{color:var(--upred);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);}
+.pred-answer-toggle{width:100%;padding:11px 22px;background:var(--surface2);border:none;border-top:1px solid var(--border);cursor:pointer;font-family:var(--mono);font-size:.73rem;color:var(--ai);text-align:left;transition:all .2s;}
+.pred-answer-toggle:hover{background:var(--ai);color:#000;}
+.pred-answer{display:none;padding:20px 22px;border-top:1px solid var(--border);background:var(--bg);}
+.pred-answer.open{display:block;}
+.pred-answer p{font-size:.88rem;line-height:1.88;margin-bottom:12px;}
+.pred-answer strong{color:var(--ai);}
+.pred-answer ul,.pred-answer ol{padding-left:22px;margin:8px 0;}
+.pred-answer li{font-size:.88rem;margin-bottom:7px;line-height:1.78;}
+.pred-fbox{background:#030c14;border:1px solid rgba(34,211,238,.22);border-left:3px solid var(--u1);border-radius:8px;padding:14px 18px;margin:10px 0;font-family:var(--mono);font-size:.75rem;color:#67e8f9;overflow-x:auto;line-height:1.7;}
+.pred-fbox .fl{color:#a5f3fc;}
+.pred-fbox .fn{color:var(--dim2);font-size:.7rem;margin-top:6px;display:block;font-style:italic;}
+
+.prep-box{background:rgba(167,139,250,.06);border:1px solid rgba(167,139,250,.25);border-radius:10px;padding:22px 26px;margin-top:28px;}
+.prep-box h3{font-family:var(--head);font-size:1.1rem;font-weight:700;color:var(--ai);margin-bottom:14px;}
+.prep-box p{font-size:.88rem;line-height:1.85;}
+.prep-box strong{color:#fff;}
+.disc-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.25);border-radius:8px;padding:14px 18px;margin-bottom:22px;display:flex;gap:10px;align-items:flex-start;}
+.disc-box p{font-size:.84rem;color:var(--text);}
+.divider{border:none;border-top:1px solid var(--border);margin:40px 0;}
+
+/* FOOTER */
+.site-footer{background:#030b10;border-top:1px solid var(--border2);padding:28px 5vw;text-align:center;font-family:var(--mono);font-size:.72rem;color:var(--dim);}
+.site-footer a{color:var(--dim2);text-decoration:none;margin:0 12px;transition:color .2s;}
+.site-footer a:hover{color:var(--ai);}
+.footer-links{margin-bottom:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;}
+
+/* IMP BARS */
+.imp-bar-wrap{margin-bottom:12px;}
+.imp-bar-label{font-family:var(--mono);font-size:.73rem;color:var(--dim2);margin-bottom:5px;display:flex;justify-content:space-between;}
+.imp-bar{height:7px;background:var(--surface2);border-radius:4px;overflow:hidden;}
+.imp-bar-fill{height:100%;border-radius:4px;}
+.ibf-hot{background:var(--u3);}
+.ibf-high{background:var(--ai);}
+.ibf-med{background:var(--upred);}
+
+/* RESPONSIVE */
+@media(max-width:1100px){:root{--sidebar-w:260px;}}
+@media(max-width:900px){
+  .sidebar{position:fixed;top:0;left:0;height:100vh;z-index:99;background:var(--bg);transform:translateX(-100%);border-right:1px solid var(--border);transition:transform .3s ease;}
+  .sidebar.open{transform:translateX(0);box-shadow:4px 0 40px rgba(0,0,0,.9);}
+  .sidebar-close{display:block;}
+  .sidebar-toggle{display:flex;}
+  .content{max-width:100%;padding:28px 22px;}
+  .pred-grid{grid-template-columns:1fr;}
+}
+@media(max-width:768px){.hero{padding:44px 18px 40px;}.theory-block{padding:20px;}.pyq-section{padding:18px;}.pred-inner{padding:44px 18px;}}
+@media(max-width:600px){html{font-size:17px;}}
+@media(max-width:480px){html{font-size:17px;}.hero h1{font-size:clamp(30px,10vw,44px);}}
+@media(max-width:900px) and (orientation:landscape){.hero{padding:30px 24px;}.hero h1{font-size:clamp(26px,6vw,40px);}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <span class="tnlabel">AI · RTU</span>
+  <a class="tnlink" href="index.html">🏠 Home + U1</a>
+  <a class="tnlink" href="unit2.html">🔍 U2: Search</a>
+  <a class="tnlink" href="unit3.html">♟️ U3: Game Playing</a>
+  <a class="tnlink active" href="unit4.html">🧠 U4: Knowledge</a>
+  <a class="tnlink" href="unit5.html">📊 U5: Learning</a>
+  <a class="tnlink" href="unit6.html">💬 U6: NLP & Expert</a>
+  <a class="tnlink pyq" href="pyq.html">📋 Solved PYQs</a>
+  <a href="#pred" class="tnlink pred">🔮 Predicted 2026</a>
+</nav>
+
+<div class="credit-band">
+  <div class="credit-text">Crafted by <span>Mahansh Gaur</span> · B.Tech RTU Jaipur</div>
+  <a class="credit-link" href="https://www.instagram.com/mahaanshgaur_6513" target="_blank">📸 @mahaanshgaur_6513</a>
+  <a class="credit-link" href="https://github.com/mahanshstarktech" target="_blank">🐙 GitHub</a>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag"><span class="hero-dot"></span>🧠 B.Tech VI Sem · RTU · AI 6E7105 · Unit 4</div>
+    <h1>Knowledge &amp; <span>Reasoning</span><br><em>Logic, Planning &amp; Uncertainty</em></h1>
+    <p class="hero-sub">Propositional Logic, First Order Logic, Forward/Backward Chaining, Bayesian Networks — explained from scratch with layman definitions, all RTU PYQs 2019–2025 solved, diagrams, and full 2026 predicted paper answers.</p>
+    <div class="hero-badges">
+      <span class="badge badge-r">🔥 Forward/Backward Chaining — Very High</span>
+      <span class="badge badge-gold">🔮 2026 Predicted Paper Inside</span>
+      <span class="badge badge-v">FOL Quantifiers — CERTAIN 2026</span>
+      <span class="badge badge-c">Bayesian Networks — Overdue Return</span>
+      <span class="badge badge-g">All PYQs 2019–2025 Solved</span>
+    </div>
+  </div>
+</section>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<div class="layout">
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title">Unit 4 Topics</div>
+    <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+  </div>
+  <a class="nav-item" href="#overview">📊 Overview &amp; Importance</a>
+  <a class="nav-item" href="#proplogic">📋 Propositional Logic<span class="nav-imp med">70%</span></a>
+  <a class="nav-item" href="#fol">🔠 First Order Logic (FOL)<span class="nav-imp high">88%</span></a>
+  <a class="nav-item" href="#quantifiers">∀∃ Quantifiers in FOL<span class="nav-imp high">78%</span></a>
+  <a class="nav-item" href="#conversion">✏️ FOL Conversion<span class="nav-imp high">80%</span></a>
+  <a class="nav-item" href="#theorem">🔍 Theorem Proving<span class="nav-imp high">75%</span></a>
+  <a class="nav-item" href="#chaining">⛓️ Forward/Backward Chaining<span class="nav-imp high">88%</span></a>
+  <a class="nav-item" href="#planning">📅 Planning<span class="nav-imp med">60%</span></a>
+  <a class="nav-item" href="#probability">🎲 Probability<span class="nav-imp high">75%</span></a>
+  <a class="nav-item" href="#bayesian">🕸️ Bayesian Networks<span class="nav-imp high">85%</span></a>
+  <a class="nav-item" href="#predicted">🔮 2026 Predicted Paper</a>
+  <a class="nav-item" href="#pyq-master">📝 All PYQs Master List</a>
+</nav>
+
+<main class="content">
+
+<!-- SECTION 00: OVERVIEW -->
+<section class="section" id="overview">
+  <div class="section-header">
+    <span class="section-num">00</span>
+    <h2 class="section-title">Topic Importance — Unit 4</h2>
+  </div>
+  <div class="theory-block">
+    <p>Unit 4 covers Knowledge Representation and Reasoning — the "thinking" half of AI. These topics appear consistently across Parts A, B, and C. Bayesian Networks dominated Part C in 2022 and 2023. Forward/Backward Chaining appeared in Part B every alternating year. FOL quantifiers have been in Part A in 2023 and 2025 — certainly returning in 2026.</p>
+    <div class="imp-bar-wrap" style="margin-top:18px">
+      <div class="imp-bar-label"><span>Forward/Backward Chaining</span><span style="color:#ef4444">88% 🔮 CERTAIN 2026 Part B</span></div>
+      <div class="imp-bar"><div class="imp-bar-fill ibf-hot" style="width:88%"></div></div>
+    </div>
+    <div class="imp-bar-wrap">
+      <div class="imp-bar-label"><span>Bayesian Networks (DAG + Inference)</span><span style="color:#ef4444">85% 🔮 Overdue Return</span></div>
+      <div class="imp-bar"><div class="imp-bar-fill ibf-high" style="width:85%"></div></div>
+    </div>
+    <div class="imp-bar-wrap">
+      <div class="imp-bar-label"><span>FOL (First Order Logic)</span><span style="color:#a78bfa">82%</span></div>
+      <div class="imp-bar"><div class="imp-bar-fill ibf-high" style="width:82%"></div></div>
+    </div>
+    <div class="imp-bar-wrap">
+      <div class="imp-bar-label"><span>FOL Conversion + Constants/Variables/Predicates</span><span style="color:#a78bfa">80%</span></div>
+      <div class="imp-bar"><div class="imp-bar-fill ibf-high" style="width:80%"></div></div>
+    </div>
+    <div class="imp-bar-wrap">
+      <div class="imp-bar-label"><span>FOL Quantifiers (∀, ∃) with Examples</span><span style="color:#ef4444">78% 🔮 CERTAIN 2026 Part A</span></div>
+      <div class="imp-bar"><div class="imp-bar-fill ibf-high" style="width:78%"></div></div>
+    </div>
+    <div class="imp-bar-wrap">
+      <div class="imp-bar-label"><span>FOL Theorem Proving (Chain Rule / Resolution)</span><span style="color:#a78bfa">75%</span></div>
+      <div class="imp-bar"><div class="imp-bar-fill ibf-high" style="width:75%"></div></div>
+    </div>
+    <div class="imp-bar-wrap">
+      <div class="imp-bar-label"><span>Probability Theory / Bayes' Theorem</span><span style="color:#a78bfa">75%</span></div>
+      <div class="imp-bar"><div class="imp-bar-fill ibf-high" style="width:75%"></div></div>
+    </div>
+    <div class="imp-bar-wrap">
+      <div class="imp-bar-label"><span>Propositional Logic</span><span style="color:#f59e0b">70%</span></div>
+      <div class="imp-bar"><div class="imp-bar-fill ibf-med" style="width:70%"></div></div>
+    </div>
+    <div class="imp-bar-wrap">
+      <div class="imp-bar-label"><span>Planning / Partial Order Planning</span><span style="color:#f59e0b">60%</span></div>
+      <div class="imp-bar"><div class="imp-bar-fill ibf-med" style="width:60%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 01: PROPOSITIONAL LOGIC -->
+<section class="section" id="proplogic">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Propositional Logic</h2>
+  </div>
+  <div class="theory-block">
+    <h3>What is Propositional Logic?</h3>
+    <p><span class="hl-v">Propositional Logic</span> (also called sentential logic or Boolean logic) is the simplest form of logic that deals with propositions — statements that are either TRUE or FALSE. It uses logical connectives to build complex formulas from simpler ones.</p>
+    <div class="layman">Propositional logic is like TRUE/FALSE questions in school. Each statement (proposition) is either True or False — there's no middle ground. "It is raining" — True or False. "2+2=5" — False. You can combine these with "AND", "OR", "NOT", "IF-THEN" to build more complex true/false statements.</div>
+    <div class="fbox">
+      <span class="flbl">Propositional Logic — Logical Connectives</span>
+      <div class="fl">¬P        NOT P (negation)       — "It is NOT raining"</div>
+      <div class="fl">P ∧ Q     P AND Q (conjunction)  — "It is raining AND cold"</div>
+      <div class="fl">P ∨ Q     P OR Q (disjunction)   — "It is raining OR cold"</div>
+      <div class="fl">P → Q     P IMPLIES Q (implication) — "If it rains, the ground is wet"</div>
+      <div class="fl">P ↔ Q     P IFF Q (biconditional)— "P if and only if Q"</div>
+      <div class="fn">Precedence: ¬ &gt; ∧ &gt; ∨ &gt; → &gt; ↔ | Atoms: capital letters P, Q, R (no internal structure)</div>
+    </div>
+    <h4>Truth Table — Most Important for RTU Part A (RTU 2025 Q5)</h4>
+    <table class="comp-table">
+      <tr><th>P</th><th>Q</th><th>¬P</th><th>P∧Q</th><th>P∨Q</th><th>P→Q</th><th>P↔Q</th></tr>
+      <tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+      <tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td></tr>
+      <tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+      <tr><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+    </table>
+    <div class="tip-box trick">
+      <div class="tip-icon">⚡</div>
+      <div class="tip-content">
+        <div class="tip-title">Truth Table Trick — Implication (P→Q)</div>
+        <p>The only time P→Q is FALSE is when P is TRUE and Q is FALSE. Think of it as a promise: "If it rains, I will carry an umbrella." The promise is broken ONLY IF it rains (P=T) AND you don't carry the umbrella (Q=F). If it doesn't rain at all (P=F), the promise holds regardless of what you do.</p>
+      </div>
+    </div>
+    <h4>Modus Ponens — Most Important Inference Rule (RTU 2024 Q6 Part A)</h4>
+    <div class="fbox">
+      <span class="flbl">Modus Ponens — The Core Inference Rule</span>
+      <div class="fl">Given:   P  (premise 1 — P is true)</div>
+      <div class="fl">Given:   P → Q  (premise 2 — if P then Q)</div>
+      <div class="fl">Derive:  Q  (conclusion — Q must be true)</div>
+      <div class="fl">Notation: {P, P→Q} ⊢ Q</div>
+      <div class="fn">Example: P = "It is raining" | P→Q = "If it rains, the ground is wet" | Q = "The ground is wet"</div>
+    </div>
+    <h4>Atomic vs Complex Sentence (RTU 2024 Part A Q1)</h4>
+    <ul>
+      <li><strong>Atomic sentence:</strong> A simple indivisible proposition. Has no logical connectives. Just a single symbol. Example: P, Q, Rain, Hot.</li>
+      <li><strong>Complex sentence (molecular):</strong> Built from atomic sentences using connectives. Example: P ∧ Q, ¬P → Q, (Rain ∧ Cold) ↔ ¬Hot.</li>
+    </ul>
+  </div>
+
+  <div class="pyq-section">
+    <div class="pyq-header">📝 RTU PYQs — Propositional Logic</div>
+    <div class="pyq-item">
+      <div class="pyq-q-text">Q. Construct a truth table for the compound proposition (p→q) → (q→p).</div>
+      <div class="pyq-meta"><span>2025 Part A Q5 · 2 marks ⭐⭐</span><span class="topic-tag">Truth Table</span></div>
+      <button class="pyq-toggle" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="answer-content"><div class="pyq-answer">
+        <strong>Truth table for (p→q) → (q→p):</strong><br><br>
+        p | q | p→q | q→p | (p→q)→(q→p)<br>
+        T | T |  T  |  T  |     T<br>
+        T | F |  F  |  T  |     T<br>
+        F | T |  T  |  F  |     F<br>
+        F | F |  T  |  T  |     T<br><br>
+        <strong>Conclusion:</strong> The formula is NOT a tautology (not always true) — it is false when p=F, q=T. This is because when p is false and q is true, p→q is true but q→p is false. The conditional of true→false is false.
+      </div></div>
+    </div>
+    <div class="pyq-item">
+      <div class="pyq-q-text">Q. Define Modus Ponens rule in propositional logic.</div>
+      <div class="pyq-meta"><span>2024 Part A Q6 · 2 marks ⭐⭐</span><span class="topic-tag">Modus Ponens</span><span class="pred-tag">🔮 HIGH 2026</span></div>
+      <button class="pyq-toggle" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="answer-content"><div class="pyq-answer">
+        <strong>Modus Ponens</strong> (mode that affirms) is the fundamental inference rule in propositional logic:<br><br>
+        Rule: If P is true AND (P → Q) is true, then Q must be true.<br>
+        Notation: {P, P→Q} ⊢ Q<br><br>
+        Example:<br>
+        Premise 1: "It is raining." (P)<br>
+        Premise 2: "If it is raining, the ground is wet." (P → Q)<br>
+        Conclusion: "The ground is wet." (Q)<br><br>
+        Modus Ponens is used in forward chaining — starting from known facts, repeatedly applying rules to derive new facts until the goal is reached.
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 02: FIRST ORDER LOGIC -->
+<section class="section" id="fol">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">First Order Logic (FOL)</h2>
+  </div>
+  <div class="pred-banner">
+    <span class="pb-icon">🔮</span>
+    <div class="pb-text"><strong>2026 Prediction — HIGH:</strong> FOL elements (constants/variables/predicates/functions) + conversion appeared in 2025 Part B Q6. FOL vs propositional logic appeared in 2024 Q2 and 2023 Q5. These two topics rotate through Part B Q2-Q6 slots — one of these will definitely appear in 2026.</div>
+  </div>
+  <div class="theory-block">
+    <h3>Why FOL? The Limitation of Propositional Logic</h3>
+    <p>Propositional logic cannot express general statements about objects. For example, "All humans are mortal" cannot be written in propositional logic without writing one proposition for each human. <span class="hl-v">First Order Logic (FOL)</span> adds objects, predicates, and quantifiers — making it far more expressive and powerful.</p>
+    <div class="layman">Propositional logic is like saying "Socrates-is-mortal" as one indivisible fact. FOL lets you say "ALL X: if X is human then X is mortal" — one rule that covers every human who ever lived. FOL allows reasoning about CATEGORIES of things, not just individual named facts. This is how expert systems and knowledge bases work.</div>
+    <h3>The Four Building Blocks of FOL (RTU 2025 Part B Q6, 2024 Part A Q9)</h3>
+    <div class="fbox">
+      <span class="flbl">FOL Syntax — Four Element Types</span>
+      <div class="fl">1. CONSTANTS:  Specific objects — Tom, Mary, 5, Paris, Socrates</div>
+      <div class="fl">   Constants always refer to the same fixed object in the domain</div>
+      <div class="fl"></div>
+      <div class="fl">2. VARIABLES:  Stand for any object — x, y, z (always lowercase)</div>
+      <div class="fl">   Variables are placeholders — quantified by ∀ or ∃</div>
+      <div class="fl"></div>
+      <div class="fl">3. PREDICATES: Properties of/relations between objects — Truth-valued</div>
+      <div class="fl">   Human(Tom), Loves(Mary, Tom), Greater(5, 3)</div>
+      <div class="fl">   Unary = property; Binary/n-ary = relation between objects</div>
+      <div class="fl"></div>
+      <div class="fl">4. FUNCTIONS:  Map objects to objects — Object-valued (not truth-valued)</div>
+      <div class="fl">   FatherOf(Tom) = George | Max(3,5) = 5 | AgeOf(Mary)</div>
+      <div class="fn">Key distinction: Predicates = TRUE/FALSE | Functions = return an OBJECT</div>
+    </div>
+    <div class="tip-box trick">
+      <div class="tip-icon">⚡</div>
+      <div class="tip-content">
+        <div class="tip-title">FOL vs Propositional Logic — Exam Comparison Table</div>
+        <p>RTU 2024 Q2 Part B asked "differentiate propositional from first-order logic." Write this comparison:</p>
+      </div>
+    </div>
+    <table class="comp-table">
+      <tr><th>Aspect</th><th>Propositional Logic</th><th>First Order Logic (FOL)</th></tr>
+      <tr><td>Basic unit</td><td>Proposition (P, Q, R)</td><td>Objects + Predicates + Quantifiers</td></tr>
+      <tr><td>Expressiveness</td><td>Low — no internal structure</td><td>High — can describe objects and their properties</td></tr>
+      <tr><td>Quantification</td><td>Not possible</td><td>Universal (∀) and Existential (∃)</td></tr>
+      <tr><td>Variables</td><td>None</td><td>Can quantify over variables</td></tr>
+      <tr><td>Example</td><td>P = "Socrates is mortal"</td><td>∀x(Human(x) → Mortal(x))</td></tr>
+      <tr><td>Use in AI</td><td>Simple rule-based systems</td><td>Knowledge bases, expert systems, theorem proving</td></tr>
+      <tr><td>Decidability</td><td>Decidable</td><td>Semi-decidable (undecidable in general)</td></tr>
+    </table>
+  </div>
+  <div class="pyq-section">
+    <div class="pyq-header">📝 RTU PYQs — FOL</div>
+    <div class="pyq-item">
+      <div class="pyq-q-text">Q. Differentiate propositional logic from first-order logic.</div>
+      <div class="pyq-meta"><span>2024 Part B Q2 · 2023 Part B Q5 · 4 marks ⭐⭐</span><span class="topic-tag">Propositional vs FOL</span><span class="pred-tag">🔮 HIGH 2026</span></div>
+      <button class="pyq-toggle" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="answer-content"><div class="pyq-answer">
+        <strong>Propositional Logic:</strong> Deals with propositions (atomic statements) that are either True or False. No internal structure. Uses connectives: ¬, ∧, ∨, →, ↔. Cannot express general statements about objects or categories.<br><br>
+        <strong>First Order Logic (FOL):</strong> Extends propositional logic with objects, predicates, functions, and quantifiers (∀, ∃). Can express general statements: "All humans are mortal" = ∀x(Human(x) → Mortal(x)).<br><br>
+        <strong>Key Differences (from table above):</strong> FOL can reason about objects, their properties, and relations. It supports quantification (for all, there exists). Propositional logic is decidable; FOL is only semi-decidable but far more powerful for building knowledge bases. FOL is the standard representation language for expert systems and automated theorem provers.
+      </div></div>
+    </div>
+    <div class="pyq-item">
+      <div class="pyq-q-text">Q. Explain the difference between constants, variables, predicates, and functions in FOL. Convert "all humans are mortal" into FOL.</div>
+      <div class="pyq-meta"><span>2025 Part B Q6 · 4 marks ⭐⭐⭐</span><span class="topic-tag">FOL Elements</span><span class="pred-tag">🔮 HIGH 2026</span></div>
+      <button class="pyq-toggle" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="answer-content"><div class="pyq-answer">
+        <strong>Constants:</strong> Specific named objects in the domain. Example: Tom, Mary, 42, Paris. Always refer to the same fixed object.<br><br>
+        <strong>Variables:</strong> Placeholders for arbitrary objects (lowercase: x, y, z). Must be bound by a quantifier (∀ or ∃) to have meaning.<br><br>
+        <strong>Predicates:</strong> Return TRUE or FALSE. Express properties or relations. Unary: Human(Tom). Binary: Loves(Mary, Tom). N-ary: Between(x, y, z).<br><br>
+        <strong>Functions:</strong> Return an object (not truth value). Example: FatherOf(Tom) → George. Max(3,5) → 5.<br><br>
+        <strong>Conversion of "All humans are mortal":</strong><br>
+        Step 1: Identify domain: people<br>
+        Step 2: Predicate for "human": Human(x)<br>
+        Step 3: Predicate for "mortal": Mortal(x)<br>
+        Step 4: "All humans" = Universal quantifier ∀x<br>
+        Step 5: "If x is human, then x is mortal" = Human(x) → Mortal(x)<br>
+        Final: ∀x (Human(x) → Mortal(x))<br><br>
+        Additional examples: "Some student passed" = ∃x(Student(x) ∧ Passed(x)) | "No bird is a mammal" = ∀x(Bird(x) → ¬Mammal(x))
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: QUANTIFIERS -->
+<section class="section" id="quantifiers">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Quantifiers in FOL — CERTAIN 2026 Part A</h2>
+  </div>
+  <div class="pred-banner">
+    <span class="pb-icon">🔮</span>
+    <div class="pb-text"><strong>2026 Prediction — CERTAIN:</strong> Quantifiers appeared at Part A Q8 in 2023 ("define quantifiers and its types") and Part A Q8 in 2025 ("define universal and existential quantifiers in FOL with examples"). The same slot, alternating years — identical to the Intelligent vs Rational Agent Q1 pattern. 2026 = their return year.</div>
+  </div>
+  <div class="theory-block">
+    <h3>Universal Quantifier — ∀ (For All)</h3>
+    <p>The <span class="hl-v">Universal Quantifier ∀x</span> states that the predicate is true for ALL values of x in the domain. It is written as ∀x P(x) — "for every x, P(x) holds."</p>
+    <div class="fbox">
+      <span class="flbl">Universal Quantifier — Definition and Examples</span>
+      <div class="fl">∀x P(x) is TRUE if P(x) is true for EVERY object x in the domain</div>
+      <div class="fl">∀x P(x) is FALSE if even ONE object x makes P(x) false</div>
+      <div class="fl"></div>
+      <div class="fl">Example 1: ∀x (Human(x) → Mortal(x))  = "All humans are mortal"</div>
+      <div class="fl">Example 2: ∀x (Student(x) → HasID(x))  = "All students have an ID"</div>
+      <div class="fl">Example 3: ∀x (Mammal(x) → Warm_Blooded(x)) = "All mammals are warm-blooded"</div>
+      <div class="fn">∀ is usually paired with → (implication). ∀x(P(x) ∧ Q(x)) means "everything is both P and Q" — too strong!</div>
+    </div>
+    <h3>Existential Quantifier — ∃ (There Exists)</h3>
+    <p>The <span class="hl-v">Existential Quantifier ∃x</span> states that the predicate is true for AT LEAST ONE value of x in the domain.</p>
+    <div class="fbox">
+      <span class="flbl">Existential Quantifier — Definition and Examples</span>
+      <div class="fl">∃x P(x) is TRUE if P(x) is true for AT LEAST ONE object x</div>
+      <div class="fl">∃x P(x) is FALSE if P(x) is false for ALL objects x</div>
+      <div class="fl"></div>
+      <div class="fl">Example 1: ∃x (Student(x) ∧ Passed(x))   = "Some student passed"</div>
+      <div class="fl">Example 2: ∃x (Bird(x) ∧ ¬Flies(x))      = "Some bird cannot fly" (penguins!)</div>
+      <div class="fl">Example 3: ∃x (Cat(x) ∧ Friendly(x))     = "There exists a friendly cat"</div>
+      <div class="fn">∃ is usually paired with ∧ (and). ∃x(P(x) → Q(x)) means "either nothing is P, or something is both" — too weak!</div>
+    </div>
+    <div class="tip-box trick">
+      <div class="tip-icon">⚡</div>
+      <div class="tip-content">
+        <div class="tip-title">Quantifier Negation — De Morgan for Quantifiers</div>
+        <p>RTU may ask for negation of quantified statements. The rules are:<br>
+        ¬(∀x P(x)) = ∃x ¬P(x) — "Not all humans fly" = "Some human doesn't fly"<br>
+        ¬(∃x P(x)) = ∀x ¬P(x) — "There is no unicorn" = "Every x is not a unicorn"<br>
+        Memory trick: Negation "flips" the quantifier (∀↔∃) AND negates the predicate.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pyq-section">
+    <div class="pyq-header">📝 RTU PYQs — Quantifiers</div>
+    <div class="pyq-item">
+      <div class="pyq-q-text">Q. Define Universal and Existential quantifiers in FOL with examples.</div>
+      <div class="pyq-meta"><span>2025 Part A Q8 · 2023 Part A Q8 · 2 marks ⭐⭐⭐</span><span class="topic-tag">Quantifiers</span><span class="pred-tag">🔮 CERTAIN 2026 Part A</span></div>
+      <button class="pyq-toggle" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="answer-content"><div class="pyq-answer">
+        <strong>Universal Quantifier (∀x):</strong> States that a predicate is true for ALL values of x in the domain.<br>
+        Notation: ∀x P(x) = "For all x, P(x) holds"<br>
+        Example: ∀x (Human(x) → Mortal(x)) = "All humans are mortal"<br>
+        ∀x P(x) is TRUE only if P(x) holds for every single object in the domain.<br><br>
+        <strong>Existential Quantifier (∃x):</strong> States that a predicate is true for AT LEAST ONE value of x.<br>
+        Notation: ∃x P(x) = "There exists at least one x such that P(x) holds"<br>
+        Example: ∃x (Student(x) ∧ Passed(x)) = "Some student passed"<br>
+        ∃x P(x) is TRUE if P(x) holds for even one object.<br><br>
+        <strong>Key difference:</strong> ∀ = true for ALL; ∃ = true for at LEAST ONE<br>
+        <strong>Negation:</strong> ¬∀xP(x) = ∃x¬P(x) | ¬∃xP(x) = ∀x¬P(x)
+      </div></div>
+    </div>
+    <div class="pyq-item">
+      <div class="pyq-q-text">Q. What are Quantifiers? Discuss about different types of quantifiers.</div>
+      <div class="pyq-meta"><span>2024 Part B Q1 · 4 marks ⭐⭐</span><span class="topic-tag">Quantifiers Types</span></div>
+      <button class="pyq-toggle" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="answer-content"><div class="pyq-answer">
+        <strong>Quantifiers</strong> are logical symbols that specify the quantity of objects for which a predicate is true in First Order Logic.<br><br>
+        <strong>Two types:</strong><br><br>
+        <strong>1. Universal Quantifier (∀) — "For All":</strong><br>
+        ∀x P(x) = P is true for EVERY object x in the domain<br>
+        Examples:<br>
+        ∀x(Human(x) → Mortal(x)) = All humans are mortal<br>
+        ∀x(Student(x) → Enrolled(x)) = All students are enrolled<br>
+        Typically paired with implication (→)<br><br>
+        <strong>2. Existential Quantifier (∃) — "There Exists":</strong><br>
+        ∃x P(x) = P is true for AT LEAST ONE object x<br>
+        Examples:<br>
+        ∃x(Cat(x) ∧ Black(x)) = Some cat is black<br>
+        ∃x(Prime(x) ∧ Even(x)) = There exists a prime even number (2!)<br>
+        Typically paired with conjunction (∧)<br><br>
+        <strong>Nested quantifiers:</strong><br>
+        ∀x∃y Loves(x,y) = "Everyone loves someone"<br>
+        ∃x∀y Loves(x,y) = "Someone loves everyone" (different meaning!)<br><br>
+        Quantifier order matters: ∀x∃y ≠ ∃y∀x in general.
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: FOL CONVERSION -->
+<section class="section" id="conversion">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Converting Sentences to FOL</h2>
+  </div>
+  <div class="theory-block">
+    <h3>Step-by-Step FOL Conversion Method</h3>
+    <p>Converting English sentences to FOL requires identifying: (1) what the objects/variables are, (2) what properties or relations are described, (3) whether the statement is universal or existential, (4) what connective connects conditions.</p>
+    <div class="fbox">
+      <span class="flbl">FOL Conversion — Step-by-Step Method</span>
+      <div class="fl">Step 1: Identify objects/variables (what is being described?)</div>
+      <div class="fl">Step 2: Identify predicates (what properties/relations?)</div>
+      <div class="fl">Step 3: Determine quantifier (∀ for "all/every/no"; ∃ for "some/there exists")</div>
+      <div class="fl">Step 4: Choose connective (→ with ∀; ∧ with ∃)</div>
+      <div class="fl">Step 5: Write the FOL formula</div>
+    </div>
+    <h4>Practice Examples (exam favourites)</h4>
+    <div class="fbox">
+      <span class="flbl">FOL Conversion Examples — Memorise These</span>
+      <div class="fl">"All humans are mortal"</div>
+      <div class="fl">→ ∀x (Human(x) → Mortal(x))</div>
+      <div class="fl"></div>
+      <div class="fl">"Some cats are black"</div>
+      <div class="fl">→ ∃x (Cat(x) ∧ Black(x))</div>
+      <div class="fl"></div>
+      <div class="fl">"No bird is a mammal"</div>
+      <div class="fl">→ ∀x (Bird(x) → ¬Mammal(x))   OR   ¬∃x (Bird(x) ∧ Mammal(x))</div>
+      <div class="fl"></div>
+      <div class="fl">"Every student who studies passes"</div>
+      <div class="fl">→ ∀x (Student(x) ∧ Studies(x) → Passes(x))</div>
+      <div class="fl"></div>
+      <div class="fl">"John loves Mary"</div>
+      <div class="fl">→ Loves(John, Mary)   [just a ground atom — no quantifier needed]</div>
+      <div class="fl"></div>
+      <div class="fl">"Everyone is loved by someone"</div>
+      <div class="fl">→ ∀x ∃y Loves(y, x)</div>
+      <div class="fn">FOL triple from RTU 2019: Objects = constants + vars | Relations = predicates | Functions = return objects</div>
+    </div>
+    <div class="tip-box connect">
+      <div class="tip-icon">🔗</div>
+      <div class="tip-content">
+        <div class="tip-title">Connection: FOL → Theorem Proving → Chaining</div>
+        <p>Once you write facts and rules in FOL, the AI system uses theorem proving (forward or backward chaining) to derive new conclusions. Think of FOL as the "language" — theorem proving is the "engine" that uses that language to answer questions. The 2025 Part C Q5 gave a FOL knowledge base and asked to use forward chaining to prove a conclusion — this exact question format may appear in 2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: THEOREM PROVING -->
+<section class="section" id="theorem">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Theorem Proving in FOL</h2>
+  </div>
+  <div class="theory-block">
+    <h3>What is Theorem Proving?</h3>
+    <p><span class="hl-v">Theorem Proving</span> in FOL means using known facts and inference rules to formally derive (prove) a conclusion from a knowledge base. It is a formal, mechanical process — given the KB and a query, prove whether the query follows logically.</p>
+    <div class="layman">Theorem proving is like a math proof — you start with given axioms (facts), apply rules (like modus ponens), and arrive at the thing you want to prove. A detective using logic: "The butler was in the kitchen. If someone was in the kitchen at 9PM, they could not have committed the murder in the dining room at 9PM. Therefore the butler didn't do it."</div>
+    <h3>Forward Chaining — Data-Driven Reasoning</h3>
+    <p>In <span class="hl-v">forward chaining</span>, reasoning starts from known facts in the knowledge base and applies rules to derive new facts, continuing until the goal is reached or no new facts can be derived.</p>
+    <div class="fbox">
+      <span class="flbl">Forward Chaining Algorithm</span>
+      <div class="fl">1. Start with known facts in the knowledge base (KB)</div>
+      <div class="fl">2. Check all rules: if all premises of a rule are in KB → derive the conclusion</div>
+      <div class="fl">3. Add the new conclusion to KB</div>
+      <div class="fl">4. Repeat until goal is derived OR no new facts can be added</div>
+      <div class="fn">Direction: Bottom-up | Strategy: Breadth-first | Best when: facts are known, explore all consequences</div>
+    </div>
+    <h3>Backward Chaining — Goal-Driven Reasoning</h3>
+    <p>In <span class="hl-v">backward chaining</span>, reasoning starts from the goal and works backward, finding rules whose conclusion matches the goal, then trying to prove the premises of those rules.</p>
+    <div class="fbox">
+      <span class="flbl">Backward Chaining Algorithm</span>
+      <div class="fl">1. Start with the goal (what we want to prove)</div>
+      <div class="fl">2. Find rules whose conclusion matches the goal</div>
+      <div class="fl">3. The premises of those rules become new sub-goals</div>
+      <div class="fl">4. Repeat recursively for each sub-goal until all sub-goals are in KB (facts)</div>
+      <div class="fn">Direction: Top-down | Strategy: Depth-first | Best when: goal is specific, many irrelevant facts exist</div>
+    </div>
+    <h3>Worked Example — RTU 2025 Part C Q5 Style</h3>
+    <div class="fbox">
+      <span class="flbl">Theorem Proving Example (2025 style — FOL KB given)</span>
+      <div class="fl">Knowledge Base (KB):</div>
+      <div class="fl">  R1: ∀x (Cat(x) → Animal(x))</div>
+      <div class="fl">  R2: ∀x (Animal(x) → Living(x))</div>
+      <div class="fl">  R3: ∀x (Living(x) ∧ Friendly(x) → Pet(x))</div>
+      <div class="fl">  F1: Cat(Tom)</div>
+      <div class="fl">  F2: Friendly(Tom)</div>
+      <div class="fl">Goal: Prove Pet(Tom)</div>
+      <div class="fl"></div>
+      <div class="fl">FORWARD CHAINING:</div>
+      <div class="fl">  Step 1: R1 + F1(Cat(Tom)) → Animal(Tom)  [modus ponens with x=Tom]</div>
+      <div class="fl">  Step 2: R2 + Animal(Tom) → Living(Tom)</div>
+      <div class="fl">  Step 3: R3 + Living(Tom) ∧ F2(Friendly(Tom)) → Pet(Tom) ✓ GOAL REACHED</div>
+      <div class="fl"></div>
+      <div class="fl">BACKWARD CHAINING:</div>
+      <div class="fl">  Goal: Pet(Tom) ← need R3 → need Living(Tom) ∧ Friendly(Tom)</div>
+      <div class="fl">  Sub-goal 1: Friendly(Tom) → in KB as F2 ✓</div>
+      <div class="fl">  Sub-goal 2: Living(Tom) ← need R2 → need Animal(Tom)</div>
+      <div class="fl">    Sub-sub-goal: Animal(Tom) ← need R1 → need Cat(Tom) → in KB as F1 ✓</div>
+      <div class="fl">  All sub-goals satisfied → Pet(Tom) proved ✓</div>
+    </div>
+    <table class="comp-table">
+      <tr><th>Property</th><th>Forward Chaining</th><th>Backward Chaining</th></tr>
+      <tr><td>Direction</td><td>Data → Goal (bottom-up)</td><td>Goal → Data (top-down)</td></tr>
+      <tr><td>Strategy</td><td>Breadth-first (BFS)</td><td>Depth-first (DFS)</td></tr>
+      <tr><td>Starts with</td><td>Known facts in KB</td><td>Goal to be proved</td></tr>
+      <tr><td>Efficiency</td><td>May derive irrelevant facts</td><td>Only derives facts relevant to goal</td></tr>
+      <tr><td>Best for</td><td>Many known facts; explore consequences</td><td>Specific goal; avoid irrelevant computation</td></tr>
+      <tr><td>Used in</td><td>CLIPS, Jess, planning systems</td><td>Prolog, Datalog, most expert systems</td></tr>
+      <tr><td>Chess (RTU Q3 2023/2024)</td><td>Less suitable — too many positions</td><td>More suitable — work back from checkmate</td></tr>
+    </table>
+  </div>
+  <div class="pyq-section">
+    <div class="pyq-header">📝 RTU PYQs — Chaining</div>
+    <div class="pyq-item">
+      <div class="pyq-q-text">Q. Compare forward chaining and backward chaining used in expert systems with examples.</div>
+      <div class="pyq-meta"><span>2025 Part B Q2 · 2023 Part B Q3 · 4 marks ⭐⭐⭐</span><span class="topic-tag">Chaining</span><span class="pred-tag">🔮 VERY HIGH 2026 Part B Q2</span></div>
+      <button class="pyq-toggle" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="answer-content"><div class="pyq-answer">
+        <strong>Forward Chaining (Data-Driven):</strong><br>
+        Starts from known facts in the KB. Applies rules where all premises are satisfied → derives new conclusions. Repeats until goal is reached or no more rules fire.<br>
+        Direction: Bottom-up (facts → conclusion)<br>
+        Strategy: Breadth-first<br>
+        Best for: When facts are known and all consequences need to be explored.<br>
+        Example: You know "It rained." Rule: "If rains → grass wet." Forward chain derives "grass wet." Then rule: "If grass wet → no outdoor event." Derives "no outdoor event."<br><br>
+        <strong>Backward Chaining (Goal-Driven):</strong><br>
+        Starts from the goal. Finds rules whose conclusion matches the goal. Turns premises into sub-goals. Recurses until sub-goals are facts in KB.<br>
+        Direction: Top-down (goal → facts)<br>
+        Strategy: Depth-first<br>
+        Best for: When goal is specific; avoids exploring irrelevant parts of KB.<br>
+        Example: Goal = "Should I hold the outdoor event?" Backward: need "grass not wet" → need "it didn't rain" → check weather. Only relevant facts are consulted.<br><br>
+        <strong>Chess analogy (RTU Q3):</strong> Backward chaining is better for chess — start from checkmate goal, work back to find which moves lead there. Forward from all possible moves = combinatorial explosion.
+      </div></div>
+    </div>
+    <div class="pyq-item">
+      <div class="pyq-q-text">Q. Using theorem proving in FOL, prove that Pet(Tom) given the knowledge base.</div>
+      <div class="pyq-meta"><span>2025 Part C Q5 · 10 marks ⭐⭐⭐</span><span class="topic-tag">FOL Theorem Proving</span><span class="pred-tag">🔮 HIGH 2026</span></div>
+      <button class="pyq-toggle" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="answer-content"><div class="pyq-answer">
+        <strong>Given KB:</strong><br>
+        R1: ∀x(Cat(x) → Animal(x)), R2: ∀x(Animal(x) → Living(x)),<br>
+        R3: ∀x(Living(x) ∧ Friendly(x) → Pet(x)), F1: Cat(Tom), F2: Friendly(Tom)<br><br>
+        <strong>Forward Chaining Proof:</strong><br>
+        1. Cat(Tom) [F1] + R1(∀x Cat(x)→Animal(x)), substituting x=Tom: Animal(Tom) ✓<br>
+        2. Animal(Tom) [step 1] + R2(∀x Animal(x)→Living(x)), x=Tom: Living(Tom) ✓<br>
+        3. Living(Tom) [step 2] ∧ Friendly(Tom) [F2] + R3: Pet(Tom) ✓<br><br>
+        CONCLUSION: Pet(Tom) is proved using forward chaining via three applications of Modus Ponens with Universal Instantiation.<br><br>
+        <strong>Backward Chaining Proof:</strong><br>
+        Goal: Pet(Tom)<br>
+        → R3 matches: need Living(Tom) ∧ Friendly(Tom)<br>
+        Sub-goal 1: Friendly(Tom) → in KB ✓<br>
+        Sub-goal 2: Living(Tom) → R2 matches: need Animal(Tom)<br>
+        Sub-sub-goal: Animal(Tom) → R1 matches: need Cat(Tom) → in KB as F1 ✓<br>
+        All branches resolved → Pet(Tom) proved ✓
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 06: PLANNING -->
+<section class="section" id="planning">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Planning &amp; Partial Order Planning</h2>
+  </div>
+  <div class="theory-block">
+    <h3>AI Planning</h3>
+    <p><span class="hl-v">Planning</span> in AI is the task of finding a sequence of actions that transforms an initial state into a goal state. Unlike search (which just finds a path), planning uses a formal language (STRIPS) to represent actions with preconditions and effects.</p>
+    <div class="layman">Planning is like writing a recipe. You start with ingredients (initial state), want a finished dish (goal state), and need to figure out the right sequence of cooking steps (actions). Each action has conditions (you must first chop before you sauté) and effects (after chopping, the vegetable is chopped). Planning finds this sequence automatically.</div>
+    <div class="fbox">
+      <span class="flbl">STRIPS Representation — Action Model</span>
+      <div class="fl">Each action has three components:</div>
+      <div class="fl">  PRECONDITIONS: What must be true BEFORE this action can be executed</div>
+      <div class="fl">  ADD LIST:      What becomes TRUE after this action</div>
+      <div class="fl">  DELETE LIST:   What becomes FALSE after this action</div>
+      <div class="fl"></div>
+      <div class="fl">Example — Move(Block A, Table, Block B):  (move block A from Table to top of B)</div>
+      <div class="fl">  Preconditions: On(A, Table), Clear(A), Clear(B)</div>
+      <div class="fl">  Add list:      On(A, B), Clear(Table)</div>
+      <div class="fl">  Delete list:   On(A, Table), Clear(B)</div>
+    </div>
+    <h3>Total Order vs Partial Order Planning</h3>
+    <ul>
+      <li><strong>Total Order Planning:</strong> Builds a fully ordered sequence of actions from start to finish. Linear plan — each action must come before the next. Simple but may find no solution where one exists (due to unnecessary ordering constraints). Example: Simple robot moving blocks in a fixed sequence.</li>
+      <li><strong>Partial Order Planning (POP):</strong> Only establishes ordering constraints when necessary. Actions can be unordered unless there is a reason to order them. More flexible — finds solutions that total-order planning might miss. Plans are DAGs (not linear sequences).</li>
+    </ul>
+    <div class="fbox">
+      <span class="flbl">Partial Order Plan Components</span>
+      <div class="fl">Steps: Set of actions (including Start and Finish pseudoactions)</div>
+      <div class="fl">Orderings: Constraints Sᵢ ≺ Sⱼ (action Sᵢ must precede Sⱼ)</div>
+      <div class="fl">Causal links: Sᵢ →[c] Sⱼ (Sᵢ achieves condition c that Sⱼ needs)</div>
+      <div class="fl">Open conditions: Preconditions not yet achieved by any step</div>
+      <div class="fn">POP builds the plan by adding steps to achieve open conditions and resolving threats (when a step might undo a needed condition)</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 07: PROBABILITY -->
+<section class="section" id="probability">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 class="section-title">Probability &amp; Uncertain Reasoning</h2>
+  </div>
+  <div class="theory-block">
+    <h3>Why Probability in AI? (RTU 2023 Q5, 2024 Q5)</h3>
+    <p>In real-world AI, agents face <span class="hl-v">incomplete, noisy, or uncertain information</span>. Logic works with TRUE/FALSE, but real sensors are unreliable, the world is partially observable, and outcomes are stochastic. Probability theory provides a principled framework for reasoning under uncertainty.</p>
+    <div class="layman">Imagine a doctor diagnosing a patient. They don't KNOW the disease — they see symptoms and have to infer the most likely cause. Probability theory lets them say "given these symptoms, there's a 73% chance it's flu and 12% chance it's a cold." AI agents use the same idea — maintain beliefs about the world expressed as probabilities and update them as new evidence arrives.</div>
+    <div class="fbox">
+      <span class="flbl">Key Probability Rules</span>
+      <div class="fl">P(A) ∈ [0, 1]    — probability between 0 and 1</div>
+      <div class="fl">P(True) = 1       — certain event</div>
+      <div class="fl">P(False) = 0      — impossible event</div>
+      <div class="fl">P(A) + P(¬A) = 1  — complement rule</div>
+      <div class="fl">P(A ∨ B) = P(A) + P(B) − P(A ∧ B)  — addition rule</div>
+      <div class="fl">P(A ∧ B) = P(A) × P(B|A)           — product rule</div>
+      <div class="fl">P(A | B) = P(A ∧ B) / P(B)          — conditional probability</div>
+    </div>
+    <h3>Bayes' Theorem — The Core of Probabilistic Reasoning (RTU 2025 B-Q3)</h3>
+    <p><span class="hl-v">Bayes' Theorem</span> allows us to update our belief about a hypothesis H given new evidence E. It combines prior knowledge P(H) with the likelihood of evidence P(E|H) to compute the posterior P(H|E).</p>
+    <div class="fbox">
+      <span class="flbl">Bayes' Theorem</span>
+      <div class="fl">P(H | E) = P(E | H) × P(H) / P(E)</div>
+      <div class="fl">P(H)     = prior probability of H (before seeing E)</div>
+      <div class="fl">P(E | H) = likelihood — how likely is evidence E if H is true</div>
+      <div class="fl">P(E)     = marginal probability of E = Σ P(E|Hᵢ) × P(Hᵢ)</div>
+      <div class="fl">P(H | E) = posterior probability of H given evidence E</div>
+      <div class="fn">Layman: P(H|E) = "I saw this evidence E; how much should I now believe H?"</div>
+    </div>
+    <h4>Numerical Example (RTU exam style)</h4>
+    <div class="fbox">
+      <span class="flbl">Bayes' Theorem Numerical — Medical Diagnosis</span>
+      <div class="fl">Given: P(Disease) = 0.01 (1% of population has the disease)</div>
+      <div class="fl">       P(Test+ | Disease) = 0.99 (test is 99% sensitive)</div>
+      <div class="fl">       P(Test+ | ¬Disease) = 0.05 (5% false positive rate)</div>
+      <div class="fl">Find: P(Disease | Test+)</div>
+      <div class="fl"></div>
+      <div class="fl">P(Test+) = P(T+|D)×P(D) + P(T+|¬D)×P(¬D)</div>
+      <div class="fl">         = 0.99×0.01 + 0.05×0.99</div>
+      <div class="fl">         = 0.0099 + 0.0495 = 0.0594</div>
+      <div class="fl"></div>
+      <div class="fl">P(D|T+) = P(T+|D) × P(D) / P(T+)</div>
+      <div class="fl">        = 0.99 × 0.01 / 0.0594</div>
+      <div class="fl">        = 0.0099 / 0.0594 ≈ 0.167 = 16.7%</div>
+      <div class="fn">Surprising result! Even with a 99% accurate test, a positive result only means ~17% chance of disease when disease is rare. This is the base rate fallacy — Bayes theorem prevents it.</div>
+    </div>
+  </div>
+  <div class="pyq-section">
+    <div class="pyq-header">📝 RTU PYQs — Probability</div>
+    <div class="pyq-item">
+      <div class="pyq-q-text">Q. State Bayes' theorem and explain its significance in probability estimation.</div>
+      <div class="pyq-meta"><span>2025 Part B Q3 · 4 marks ⭐⭐</span><span class="topic-tag">Bayes Theorem</span><span class="pred-tag">🔮 VERY HIGH 2026</span></div>
+      <button class="pyq-toggle" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="answer-content"><div class="pyq-answer">
+        <strong>Bayes' Theorem:</strong><br>
+        P(H | E) = P(E | H) × P(H) / P(E)<br><br>
+        Where: P(H|E) = posterior (belief in H after evidence E)<br>
+        P(E|H) = likelihood (probability of E given H is true)<br>
+        P(H) = prior (initial belief in H before evidence)<br>
+        P(E) = marginal probability of evidence E<br><br>
+        <strong>Significance:</strong><br>
+        1. <strong>Belief update:</strong> Allows systematic updating of beliefs as new evidence arrives — the foundation of Bayesian reasoning in AI.<br>
+        2. <strong>Medical diagnosis:</strong> P(disease | symptoms) from P(symptoms | disease) — which is easier to measure from medical records.<br>
+        3. <strong>Spam filtering:</strong> P(spam | words in email) computed using Bayes — naive Bayes classifier.<br>
+        4. <strong>Avoids base rate fallacy:</strong> Properly weighs prior probability — a rare disease remains unlikely even with a positive test.<br><br>
+        <strong>Numerical example:</strong> [Use the medical diagnosis example above] → Shows counterintuitive result that even 99% sensitive test gives only ~17% posterior probability when disease prevalence is 1%.
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 08: BAYESIAN NETWORKS -->
+<section class="section" id="bayesian">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2 class="section-title">Bayesian Networks</h2>
+  </div>
+  <div class="pred-banner">
+    <span class="pb-icon">🔮</span>
+    <div class="pb-text"><strong>2026 Prediction — HIGH (Overdue Return):</strong> Bayesian Network appeared in Part C in 2022 (Q3) and 2023 (Q3) — then absent in 2024 and 2025. A two-year absence after two consecutive appearances makes it strongly overdue. The 2026 DIP paper confirmed topics dormant 2+ years return. Prepare: DAG structure, CPT, chain rule, conditional independence, and a worked inference example.</div>
+  </div>
+  <div class="theory-block">
+    <h3>What is a Bayesian Network?</h3>
+    <p>A <span class="hl-v">Bayesian Network (Belief Network)</span> is a probabilistic graphical model — a Directed Acyclic Graph (DAG) where nodes represent random variables and directed edges represent causal/probabilistic dependencies between them. Each node has a Conditional Probability Table (CPT).</p>
+    <div class="layman">A Bayesian network is like a cause-and-effect map of probabilities. Draw nodes for things that can happen (Flu, Fever, Cough, Sneezing). Draw arrows from causes to effects (Flu → Fever, Flu → Cough). Each arrow has numbers — "if you have flu, what's the probability you'll get a fever?" The network lets you start from any evidence (I have a fever) and figure out the most likely cause (probability you have flu).</div>
+    <div class="fbox">
+      <span class="flbl">Bayesian Network — Components</span>
+      <div class="fl">1. NODES: Random variables (Boolean, discrete, or continuous)</div>
+      <div class="fl">2. EDGES: Directed edges from parent to child = direct causal influence</div>
+      <div class="fl">3. DAG: No cycles (acyclic) — ensures well-defined probability distribution</div>
+      <div class="fl">4. CPT: Conditional Probability Table for each node given its parents</div>
+      <div class="fl">   P(X | Parents(X)) for each variable X</div>
+      <div class="fl">5. JOINT DISTRIBUTION: P(X₁,...,Xₙ) = ∏ᵢ P(Xᵢ | Parents(Xᵢ))</div>
+      <div class="fn">Root nodes (no parents) need only a prior probability P(X)</div>
+    </div>
+    <h3>Classic Example — Burglary Alarm Network (RTU 2022, 2023 Part C)</h3>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 560 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <text x="10" y="18" fill="#a78bfa" font-family="JetBrains Mono" font-size="11" font-weight="bold">Bayesian Network — Burglary Alarm Example</text>
+        <!-- Burglary node -->
+        <ellipse cx="130" cy="65" rx="72" ry="28" fill="#0c1e28" stroke="#ef4444" stroke-width="2"/>
+        <text x="130" y="70" text-anchor="middle" fill="#ef4444" font-family="JetBrains Mono" font-size="10" font-weight="bold">Burglary</text>
+        <text x="130" y="84" text-anchor="middle" fill="#6090a8" font-family="JetBrains Mono" font-size="8">P(B)=0.001</text>
+        <!-- Earthquake node -->
+        <ellipse cx="380" cy="65" rx="72" ry="28" fill="#0c1e28" stroke="#f97316" stroke-width="2"/>
+        <text x="380" y="70" text-anchor="middle" fill="#f97316" font-family="JetBrains Mono" font-size="10" font-weight="bold">Earthquake</text>
+        <text x="380" y="84" text-anchor="middle" fill="#6090a8" font-family="JetBrains Mono" font-size="8">P(E)=0.002</text>
+        <!-- Alarm node -->
+        <ellipse cx="255" cy="155" rx="60" ry="28" fill="#0c1e28" stroke="#a78bfa" stroke-width="2.5"/>
+        <text x="255" y="160" text-anchor="middle" fill="#a78bfa" font-family="JetBrains Mono" font-size="10" font-weight="bold">Alarm</text>
+        <!-- JohnCalls -->
+        <ellipse cx="130" cy="248" rx="68" ry="28" fill="#0c1e28" stroke="#22d3ee" stroke-width="2"/>
+        <text x="130" y="253" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="10">JohnCalls</text>
+        <text x="130" y="267" text-anchor="middle" fill="#6090a8" font-family="JetBrains Mono" font-size="8">P(J|A)=0.90</text>
+        <!-- MaryCalls -->
+        <ellipse cx="380" cy="248" rx="68" ry="28" fill="#0c1e28" stroke="#10b981" stroke-width="2"/>
+        <text x="380" y="253" text-anchor="middle" fill="#10b981" font-family="JetBrains Mono" font-size="10">MaryCalls</text>
+        <text x="380" y="267" text-anchor="middle" fill="#6090a8" font-family="JetBrains Mono" font-size="8">P(M|A)=0.70</text>
+        <!-- Arrows -->
+        <line x1="185" y1="78" x2="210" y2="135" stroke="#ef4444" stroke-width="2" marker-end="url(#ar1)"/>
+        <line x1="325" y1="78" x2="300" y2="135" stroke="#f97316" stroke-width="2" marker-end="url(#ar2)"/>
+        <line x1="220" y1="175" x2="175" y2="225" stroke="#a78bfa" stroke-width="2" marker-end="url(#ar3)"/>
+        <line x1="290" y1="175" x2="335" y2="225" stroke="#a78bfa" stroke-width="2" marker-end="url(#ar4)"/>
+        <!-- CPT for Alarm -->
+        <rect x="10" y="135" width="118" height="70" rx="5" fill="#0c1e28" stroke="#f59e0b" stroke-width="1"/>
+        <text x="69" y="150" text-anchor="middle" fill="#f59e0b" font-family="JetBrains Mono" font-size="8">CPT: P(A|B,E)</text>
+        <text x="69" y="163" text-anchor="middle" fill="#6090a8" font-family="JetBrains Mono" font-size="8">B=T,E=T: 0.95</text>
+        <text x="69" y="175" text-anchor="middle" fill="#6090a8" font-family="JetBrains Mono" font-size="8">B=T,E=F: 0.94</text>
+        <text x="69" y="187" text-anchor="middle" fill="#6090a8" font-family="JetBrains Mono" font-size="8">B=F,E=T: 0.29</text>
+        <text x="69" y="199" text-anchor="middle" fill="#6090a8" font-family="JetBrains Mono" font-size="8">B=F,E=F: 0.001</text>
+        <defs>
+          <marker id="ar1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#ef4444" stroke-width="1.5"/></marker>
+          <marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#f97316" stroke-width="1.5"/></marker>
+          <marker id="ar3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#a78bfa" stroke-width="1.5"/></marker>
+          <marker id="ar4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#a78bfa" stroke-width="1.5"/></marker>
+        </defs>
+      </svg>
+      <div class="diagram-cap">Fig — Bayesian Network: Burglary/Earthquake → Alarm → JohnCalls/MaryCalls. Each node has a CPT (Conditional Probability Table).</div>
+    </div>
+    <h3>How to Build a Bayesian Network — 4 Steps</h3>
+    <div class="fbox">
+      <span class="flbl">Constructing a Bayesian Network</span>
+      <div class="fl">Step 1: Identify variables (what can we observe and what do we want to infer?)</div>
+      <div class="fl">Step 2: Draw the DAG — directed edges from causes to effects. No cycles!</div>
+      <div class="fl">Step 3: Assign CPTs — for each node, specify P(node | parent1, parent2, ...)</div>
+      <div class="fl">         Root nodes (no parents): just specify P(node) as prior</div>
+      <div class="fl">Step 4: Use the chain rule for joint probability:</div>
+      <div class="fl">         P(X₁,...,Xₙ) = ∏ P(Xᵢ | Parents(Xᵢ))</div>
+    </div>
+    <h3>Conditional Independence — The Key Property</h3>
+    <p>In a Bayesian network, a node is conditionally independent of its non-descendants given its parents. This "d-separation" property allows efficient computation — instead of a full joint probability table (2ⁿ entries for n binary variables), we only need the CPTs.</p>
+    <div class="fbox">
+      <span class="flbl">Conditional Independence Example</span>
+      <div class="fl">In the Burglary network: JohnCalls and MaryCalls are NOT independent</div>
+      <div class="fl">  (both go up when there's a burglary)</div>
+      <div class="fl">BUT: JohnCalls ⊥ MaryCalls | Alarm  (they ARE conditionally independent GIVEN Alarm)</div>
+      <div class="fl">  If we know whether the Alarm went off, knowing John called tells us nothing</div>
+      <div class="fl">  more about whether Mary called — because they're only linked through Alarm.</div>
+      <div class="fn">This is why Bayesian networks are efficient: conditional independence breaks the chain of dependencies</div>
+    </div>
+    <h3>Exact Inference — Variable Elimination</h3>
+    <p>Given observations (evidence), compute the posterior probability of query variables by summing out (marginalising) hidden variables.</p>
+    <div class="fbox">
+      <span class="flbl">Inference Query Example</span>
+      <div class="fl">Query: P(Burglary | JohnCalls=T, MaryCalls=T)</div>
+      <div class="fl">Method: Use Bayes rule + marginalize over hidden variables (Alarm, Earthquake)</div>
+      <div class="fl">P(B|J,M) = α × P(B) × Σ_E P(E) × Σ_A P(A|B,E) × P(J|A) × P(M|A)</div>
+      <div class="fl">α = normalisation constant so probabilities sum to 1</div>
+      <div class="fn">Variable elimination: process one variable at a time, summing it out, creating "factors"</div>
+    </div>
+  </div>
+  <div class="pyq-section">
+    <div class="pyq-header">📝 RTU PYQs — Bayesian Networks</div>
+    <div class="pyq-item">
+      <div class="pyq-q-text">Q. What is Bayesian Network? How is it used in representation of uncertainty about knowledge? Explain the method of performing exact inference in Bayesian network.</div>
+      <div class="pyq-meta"><span>2023 Part C Q3 · 2022 Part C Q3 · 10 marks ⭐⭐⭐</span><span class="topic-tag">Bayesian Network</span><span class="pred-tag">🔮 HIGH — 2-year absence, overdue 2026</span></div>
+      <button class="pyq-toggle" onclick="toggle(this)">▼ Show Full Answer</button>
+      <div class="answer-content"><div class="pyq-answer">
+        <strong>Bayesian Network — Introduction:</strong><br>
+        A Bayesian Network is a probabilistic graphical model represented as a Directed Acyclic Graph (DAG) where nodes are random variables and directed edges represent causal probabilistic dependencies. Each node has a Conditional Probability Table (CPT).<br><br>
+        <strong>Representation of Uncertainty:</strong><br>
+        In AI, knowledge is often uncertain. Logical (Boolean) representation cannot handle uncertainty — everything is true or false. Bayesian networks represent degrees of belief: P(Disease|Symptoms) = 0.73 means "73% chance of disease given these symptoms." The network:<br>
+        1. Encodes prior probabilities for root nodes<br>
+        2. Encodes conditional probabilities for each node given its parents<br>
+        3. Allows reasoning from evidence to hidden causes (abduction) or from causes to predictions<br><br>
+        <strong>Structure (using Burglary alarm example):</strong><br>
+        Nodes: Burglary, Earthquake, Alarm, JohnCalls, MaryCalls<br>
+        Edges: Burglary→Alarm, Earthquake→Alarm, Alarm→JohnCalls, Alarm→MaryCalls<br>
+        CPTs: P(B)=0.001; P(E)=0.002; P(A|B,E)=table as shown above; P(J|A)=0.90, P(J|¬A)=0.05<br><br>
+        [DRAW the DAG diagram with nodes, arrows, and sample CPT values]<br><br>
+        <strong>Exact Inference — Variable Elimination:</strong><br>
+        Given evidence E (observed variables), compute posterior P(Query|Evidence) by summing over all unobserved (hidden) variables.<br><br>
+        Method:<br>
+        1. Write P(Query,Evidence) = Σ_{hidden} P(all variables)<br>
+        2. Apply chain rule: P = ∏ P(Xᵢ | Parents(Xᵢ))<br>
+        3. Rearrange into factors, eliminate hidden variables one by one<br>
+        4. Normalise: P(Query|Evidence) = P(Query,Evidence) / Σ P(Query_i, Evidence)<br><br>
+        Example query P(Burglary=T | JohnCalls=T, MaryCalls=T) ≈ 0.284 (28.4% probability of burglary when both neighbors call).
+      </div></div>
+    </div>
+    <div class="pyq-item">
+      <div class="pyq-q-text">Q. Explain Bayesian networks with examples. (Also: Explain Bayesian network and conditional independence with example.)</div>
+      <div class="pyq-meta"><span>2024 Part B Q4 · Part B Q6 · 4 marks ⭐⭐</span><span class="topic-tag">Bayesian Network</span></div>
+      <button class="pyq-toggle" onclick="toggle(this)">▼ Show Answer</button>
+      <div class="answer-content"><div class="pyq-answer">
+        <strong>Bayesian Network:</strong> A DAG-based probabilistic model.<br>
+        Components: (1) Nodes = variables; (2) Directed edges = causal influence; (3) CPT at each node.<br><br>
+        <strong>Simple Disease Example:</strong><br>
+        Node: Flu(F) → Fever(Fe), Cough(C)<br>
+        P(F)=0.05; P(Fe|F)=0.85, P(Fe|¬F)=0.15; P(C|F)=0.80, P(C|¬F)=0.10<br><br>
+        Query: Given Fever=T, what is P(Flu|Fever)?<br>
+        P(F|Fe) = P(Fe|F)×P(F) / P(Fe) = (0.85×0.05) / (0.85×0.05 + 0.15×0.95) = 0.0425/0.185 ≈ 0.23<br><br>
+        <strong>Conditional Independence:</strong><br>
+        Fever and Cough are NOT independent (both correlate with Flu).<br>
+        BUT: Fever ⊥ Cough | Flu — given Flu status, Fever and Cough are conditionally independent (knowing Flu "blocks" the dependency between Fever and Cough).<br><br>
+        This is the d-separation principle. It makes inference efficient — instead of full 2ⁿ joint table, only CPTs needed.
+      </div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div><!-- /layout -->
+
+<!-- ══════ PREDICTED PAPER 2026 ══════ -->
+<div class="predicted-section" id="predicted">
+  <div class="pred-inner">
+    <div class="pred-badge-top">🔮 AI-Powered Analysis — Cross-referenced with DIP 2026, ML 2026, CAO 2026</div>
+    <div class="pred-sec-title">Predicted Paper — AI 2026 (Unit 4 Focus)</div>
+    <div class="pred-sec-sub">FORWARD/BACKWARD CHAINING · FOL QUANTIFIERS · BAYESIAN NETWORKS · THEOREM PROVING</div>
+    <p style="font-family:var(--mono);font-size:.78rem;color:var(--dim2);margin-bottom:14px;max-width:900px;line-height:1.75;">Unit 4 contributes heavily to both Part A and Part B of 2026. FOL quantifiers (Q5 slot, alternating 2023/2025) and Intelligent vs Rational agent (Q1 slot) are CERTAIN returns. Forward/backward chaining (Part B, alternating 2023/2025) is VERY HIGH. Bayesian Networks (2-year absence from Part C 2022/2023) is HIGH for return. Modus Ponens (Part A 2024) may also return.</p>
+    <div class="disc-box">
+      <span style="font-size:18px;flex-shrink:0;margin-top:2px;">⚠️</span>
+      <p>Predictions based on historical patterns. Use to prioritise — do not skip unpredicted topics. Actual paper may vary.</p>
+    </div>
+
+    <div class="pred-grid">
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📝 Part A — 2 marks (Q5)</div>
+          <div class="pred-q">Define Universal and Existential quantifiers in First Order Logic with examples.</div>
+          <div class="pred-reason">Appeared at Part A Q8 in 2023 and Part A Q8 in 2025 — same slot, alternating years. Mirrors the Intelligent vs Rational Agent Q1 pattern. 2026 = their return year.</div>
+          <span class="pred-conf high">CERTAIN — alternating 2023/2025</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <p><strong>Universal Quantifier (∀x):</strong> States that a predicate holds for ALL values of x in the domain. ∀x P(x) is TRUE only if P(x) is true for every object.</p>
+          <p><strong>Existential Quantifier (∃x):</strong> States that a predicate holds for AT LEAST ONE value of x. ∃x P(x) is TRUE if even one object satisfies P.</p>
+          <div class="pred-fbox">
+            <div class="fl">∀x (Human(x) → Mortal(x))     = "All humans are mortal"</div>
+            <div class="fl">∃x (Student(x) ∧ Passed(x))   = "Some student passed"</div>
+            <div class="fl">Negation: ¬∀xP(x) = ∃x¬P(x)  |  ¬∃xP(x) = ∀x¬P(x)</div>
+            <div class="fn">∀ paired with → | ∃ paired with ∧ | Variables always quantified</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📝 Part A — 2 marks (Q6)</div>
+          <div class="pred-q">Define Modus Ponens rule in propositional logic.</div>
+          <div class="pred-reason">Appeared at Part A Q6 in 2024. The Q5-Q6 propositional logic slot alternates between truth table (2025 Q5) and Modus Ponens (2024 Q6). Modus Ponens is due for 2026.</div>
+          <span class="pred-conf high">HIGH confidence</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <p><strong>Modus Ponens</strong> is the fundamental inference rule in propositional logic.</p>
+          <div class="pred-fbox">
+            <div class="fl">Given: P is true AND (P → Q) is true → Q must be true</div>
+            <div class="fl">Notation: {P, P→Q} ⊢ Q</div>
+            <div class="fl">Example: P = "It rains" | P→Q = "If rains, ground wet" | Q = "Ground wet"</div>
+            <div class="fn">Used in forward chaining — fire rules whose premises are satisfied to derive new facts</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📋 Part B — 4 marks (Q2)</div>
+          <div class="pred-q">Compare forward chaining and backward chaining used in expert systems with examples.</div>
+          <div class="pred-reason">Forward vs backward chaining: Part B Q3 in 2023, Part B Q2 in 2025 — two consecutive alternating appearances. The most consistent Part B topic. 2026 is confirmed return year.</div>
+          <span class="pred-conf high">VERY HIGH — alternating 2023/2025</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <div class="pred-fbox">
+            <div class="fl">FORWARD CHAINING (Data-Driven):</div>
+            <div class="fl">  Start from known FACTS → apply rules → derive new facts → repeat until GOAL</div>
+            <div class="fl">  Direction: Bottom-up | Strategy: Breadth-first</div>
+            <div class="fl">  Best when: facts known upfront, explore all consequences</div>
+            <div class="fl">  Example: Facts: Raining, HasUmbrella. Rule: If Raining → GoOutside. Derives GoOutside.</div>
+            <div class="fl">──────────────────────────────────────────────────────────</div>
+            <div class="fl">BACKWARD CHAINING (Goal-Driven):</div>
+            <div class="fl">  Start from GOAL → find rules that prove it → prove their premises → recurse</div>
+            <div class="fl">  Direction: Top-down | Strategy: Depth-first</div>
+            <div class="fl">  Best when: goal is specific, many irrelevant facts exist</div>
+            <div class="fl">  Example: Goal: PetTom. ← need Living(Tom)∧Friendly(Tom) ← need Animal(Tom) ← Cat(Tom)✓</div>
+            <div class="fn">Chess: backward chaining is better — work back from checkmate; forward = too many states</div>
+          </div>
+          <p><strong>Comparison:</strong> Forward = complete but may compute irrelevant facts. Backward = efficient but may miss some facts if goal is wrong. Both are complete for definite knowledge bases. PROLOG uses backward chaining; CLIPS/OPS5 use forward chaining.</p>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📋 Part B — 4 marks (Q4)</div>
+          <div class="pred-q">Explain Bayesian networks with a suitable example. Discuss conditional independence.</div>
+          <div class="pred-reason">Bayesian topics dominated Part B 2024 (Q4 AND Q6 — two separate questions on Bayesian) and Bayes theorem in 2025 Q3. Part B Bayesian anchor is now confirmed. Either format valid for 2026.</div>
+          <span class="pred-conf high">VERY HIGH — Part B anchor since 2024</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <p><strong>Bayesian Network:</strong> DAG-based probabilistic model. Nodes = random variables. Directed edges = causal influence. Each node has a CPT.</p>
+          <div class="pred-fbox">
+            <div class="fl">Example — Disease Network: Flu → {Fever, Cough}</div>
+            <div class="fl">P(Flu)=0.05; P(Fever|Flu)=0.85; P(Cough|Flu)=0.80</div>
+            <div class="fl">Joint: P(Flu,Fever,Cough) = P(Flu) × P(Fever|Flu) × P(Cough|Flu)</div>
+          </div>
+          <p><strong>Conditional Independence:</strong> A node X is conditionally independent of its non-descendants given its parents. In our example: Fever ⊥ Cough | Flu — knowing Flu "d-separates" Fever and Cough.</p>
+          <p><strong>Inference (Bayes rule):</strong> P(Flu|Fever=T) = P(Fever|Flu)×P(Flu) / P(Fever) = (0.85×0.05)/0.185 ≈ 23%</p>
+          <p>Bayesian networks are efficient because conditional independence reduces the full joint distribution from 2ⁿ entries to manageable CPTs.</p>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📋 Part B — 4 marks (Q6)</div>
+          <div class="pred-q">Explain the difference between constants, variables, predicates, and functions in FOL. Convert: "All humans are mortal."</div>
+          <div class="pred-reason">FOL conversion appeared at Part B Q6 in 2025 as a new topic. The Part B Q5-Q6 slot has been cycling through FOL-related topics (Prop vs FOL in 2024, FOL elements in 2025). FOL elements + conversion stays for 2026.</div>
+          <span class="pred-conf high">HIGH confidence</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Model Answer</button>
+        <div class="pred-answer">
+          <div class="pred-fbox">
+            <div class="fl">Constants: Fixed named objects — Tom, Mary, 5, Paris</div>
+            <div class="fl">Variables: Arbitrary objects (lowercase) — x, y, z (bound by quantifiers)</div>
+            <div class="fl">Predicates: Return TRUE/FALSE — Human(x), Loves(x,y), Greater(x,y)</div>
+            <div class="fl">Functions: Return an OBJECT — FatherOf(x), Max(x,y), AgeOf(Tom)</div>
+            <div class="fl">─────────────────────────────────────────────────────</div>
+            <div class="fl">Convert "All humans are mortal":</div>
+            <div class="fl">  ∀x (Human(x) → Mortal(x))</div>
+            <div class="fl">Convert "Some students passed":</div>
+            <div class="fl">  ∃x (Student(x) ∧ Passed(x))</div>
+            <div class="fl">Convert "No bird is a mammal":</div>
+            <div class="fl">  ∀x (Bird(x) → ¬Mammal(x))</div>
+          </div>
+          <p><strong>Key distinction:</strong> Predicates are truth-valued; functions are object-valued. Both take arguments but produce different types of output. Constants are specific; variables are general (quantified).</p>
+        </div>
+      </div>
+
+      <div class="pred-card">
+        <div class="pred-card-head">
+          <div class="pred-part">📖 Part C — 10 marks (Q5)</div>
+          <div class="pred-q">What is a Bayesian Network? How is it used for representing uncertainty? Explain exact inference. (OR: FOL KB Theorem Proving)</div>
+          <div class="pred-reason">Bayesian Network appeared in Part C 2022 and 2023 — then absent 2024 and 2025. Two-year absence = strongly overdue. FOL theorem proving appeared as brand-new in 2025 Q5 — new Part C topics sometimes repeat. Prepare BOTH.</div>
+          <span class="pred-conf high">HIGH — Bayesian overdue; FOL 2025 may repeat</span>
+        </div>
+        <button class="pred-answer-toggle" onclick="togglePred(this)">▼ Show Full Model Answer (Both Options)</button>
+        <div class="pred-answer">
+          <p><strong>OPTION A — Bayesian Network (More likely — 2-year absence):</strong></p>
+          <p>A Bayesian Network is a probabilistic graphical model — a DAG where nodes = random variables, directed edges = causal dependencies, and each node has a CPT.</p>
+          <div class="pred-fbox">
+            <div class="fl">Joint distribution: P(X₁,...,Xₙ) = ∏ P(Xᵢ | Parents(Xᵢ))</div>
+            <div class="fl">Burglary alarm network: 5 nodes, CPTs as described in theory section above</div>
+            <div class="fl">Query P(B|J=T,M=T): sum over Alarm and Earthquake (hidden variables)</div>
+            <div class="fl">  = α × Σ_E P(E) × Σ_A P(A|B,E)×P(J|A)×P(M|A) × P(B)</div>
+          </div>
+          <p>[DRAW the DAG with 5 nodes, directed edges, and CPT tables for each node. Show one inference computation step-by-step.]</p>
+          <p>Exact inference = variable elimination: sum out one hidden variable at a time by computing "factors," reduce until only query variable remains, then normalise.</p>
+          <p><strong>OPTION B — FOL Theorem Proving (if Q5 repeats 2025 style):</strong></p>
+          <div class="pred-fbox">
+            <div class="fl">KB: ∀x(Cat(x)→Animal(x)), ∀x(Animal(x)→Living(x)),</div>
+            <div class="fl">    ∀x(Living(x)∧Friendly(x)→Pet(x)), Cat(Tom), Friendly(Tom)</div>
+            <div class="fl">Prove: Pet(Tom)</div>
+            <div class="fl">Forward: Cat(Tom)+R1→Animal(Tom); Animal(Tom)+R2→Living(Tom);</div>
+            <div class="fl">         Living(Tom)∧Friendly(Tom)+R3→Pet(Tom) ✓</div>
+          </div>
+          <p>Apply Universal Instantiation (x=Tom) and Modus Ponens at each step. Three inferences prove the goal.</p>
+        </div>
+      </div>
+
+    </div><!-- /pred-grid -->
+
+    <div class="prep-box">
+      <h3>✅ Quick Prep Strategy — Unit 4 for 2026</h3>
+      <p><strong>CERTAIN (must know perfectly):</strong> Forward vs Backward Chaining — data-driven vs goal-driven, comparison table, chess example, FOL worked proof (VERY HIGH Part B). FOL Quantifiers ∀ and ∃ — definitions + 2 examples each + negation rules (CERTAIN Part A). Intelligent vs Rational Agent (CERTAIN Part A Q1 — covered on home page).<br><br>
+      <strong>HIGH (prepare fully):</strong> Bayesian Networks — DAG structure, CPT, conditional independence, chain rule for joint distribution, one inference example (2-year absence = overdue Part C). FOL elements (constants/variables/predicates/functions) + conversion of 3-4 sentences. Theorem proving via forward chaining — the 2025 Cat(Tom)/Pet(Tom) style proof. Bayes' theorem numerical — calculate posterior given prior and likelihood.<br><br>
+      <strong>Part A (25 words max):</strong> FOL quantifiers with examples (CERTAIN). Modus Ponens rule (HIGH). Propositional vs FOL — one key difference (HIGH). Probability theory need in AI (VERY HIGH — 2 consecutive years then absent 2025). Expert system components (HIGH alternating).</p>
+    </div>
+  </div>
+</div><!-- /predicted-section -->
+
+<!-- PYQ MASTER -->
+<div class="layout">
+<div style="width:var(--sidebar-w);min-width:var(--sidebar-w);flex-shrink:0;"></div>
+<div class="content">
+<section class="section" id="pyq-master" style="margin-top:40px">
+  <div class="section-header">
+    <span class="section-num">M</span>
+    <h2 class="section-title">All PYQs — Unit 4 Master List</h2>
+  </div>
+  <div class="pyq-section">
+    <div class="pyq-header">📋 Complete PYQ Coverage — Unit 4 (2019–2025)</div>
+    <div class="pyq-item">
+      <div class="pyq-q-text">All Unit 4 Questions by Year</div>
+      <button class="pyq-toggle" onclick="toggle(this)">▼ Show Full List</button>
+      <div class="answer-content"><div class="pyq-answer">
+        <strong>PART A (2 marks):</strong><br>
+        2019: Differentiate forward and backward reasoning<br>
+        2022: (Part A focused on other units for AI; propositional logic embedded in other Qs)<br>
+        2023: Q1=Intelligent vs Rational Agent | Q5=Probability theory | Q6=Forward vs Backward chaining | Q8=Define quantifiers | Q9=Three symbols for objects/relations/functions | Q10=Alpha-beta pruning<br>
+        2024: Q1=Atomic vs Complex sentence | Q2=Syntax and Semantics | Q5=Probability theory in uncertainty | Q6=Modus Ponens | Q8=Supervised vs Unsupervised | Q9=Alpha-beta condition<br>
+        2025: Q1=Rational vs Intelligent Agent | Q2=Heuristic function | Q3=CSP components | Q4=Rule-based knowledge base | Q5=Truth table (p→q)→(q→p) | Q8=Universal/Existential quantifiers | Q10=Uncertainty + causes<br><br>
+        <strong>PART B (4 marks):</strong><br>
+        2019: Differentiate forward and backward reasoning (Unit III) | KBS technologies<br>
+        2022: NLP steps | Knowledge representation using predicate logic<br>
+        2023: CSP + cryptarithmetic EAT+THAT=APPLE | Forward vs backward (chess Q) | Propositional vs FOL<br>
+        2024: Quantifiers + types | Propositional vs FOL | Forward vs backward (chess Q again) | Bayesian networks + examples | ANN short note | Bayesian network + conditional independence<br>
+        2025: BFS vs DFS | Forward vs backward chaining | Bayes theorem + probability estimation | Robotics applications | Market Basket analysis | FOL constants/vars/predicates/functions + conversion<br><br>
+        <strong>PART C (10 marks):</strong><br>
+        2022: Bayesian network (need and structure) + machine learning types (Q3)<br>
+        2023: Bayesian network (uncertainty + exact inference) C-Q3 | Supervised+Unsupervised C-Q4 | NLP steps + expert systems C-Q5<br>
+        2024: A* + proof C-Q1 | CSP + map colouring C-Q2 | Water Jug C-Q3 | NLP + issues C-Q4 | Supervised vs Unsupervised C-Q5<br>
+        2025: A* vs Greedy C-Q1 | Supervised vs Unsupervised C-Q2 | Minimax+Alpha-Beta C-Q3 | NLP steps detailed C-Q4 | FOL Theorem Proving (Pet(Tom)) C-Q5<br><br>
+        <strong>KEY PATTERNS:</strong><br>
+        FOL Quantifiers: Part A Q8 in 2023 and 2025 (alternating → CERTAIN 2026)<br>
+        Bayesian Networks: Part C 2022 and 2023, absent 2024 and 2025 (OVERDUE 2026)<br>
+        Forward/Backward: Part B 2023 Q3 and 2025 Q2 (alternating → CERTAIN 2026 Part B Q2)<br>
+        Bayes theorem: Part B 2025 Q3 (new entry — likely to stay)
+      </div></div>
+    </div>
+  </div>
+</section>
+</div>
+</div>
+
+<button class="sidebar-toggle" id="sidebarToggle" onclick="openSidebar()">☰</button>
+
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="index.html">🏠 Home</a>
+    <a href="unit2.html">🔍 U2: Search</a>
+    <a href="unit3.html">♟️ U3: Game</a>
+    <a href="unit5.html">📊 U5: Learning</a>
+    <a href="unit6.html">💬 U6: NLP</a>
+    <a href="pyq.html" style="color:var(--upred)">📋 Solved PYQs</a>
+  </div>
+  © 2026 Mahansh Gaur · AI RTU Study Guide · Unit 4 — Knowledge &amp; Reasoning · 6E7105 / 6CAI4-05 · Educational use only.
+</footer>
+
+<script>
+function toggle(btn){
+  const ans=btn.nextElementSibling;
+  if(ans.classList.contains('open')){ans.classList.remove('open');btn.textContent=btn.textContent.replace('▲','▼');}
+  else{ans.classList.add('open');btn.textContent=btn.textContent.replace('▼','▲');}
+}
+function togglePred(btn){
+  const ans=btn.nextElementSibling;
+  if(ans.classList.contains('open')){ans.classList.remove('open');btn.textContent=btn.textContent.replace('▲','▼');}
+  else{ans.classList.add('open');btn.textContent=btn.textContent.replace('▼','▲');}
+}
+function openSidebar(){
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sidebarOverlay').classList.add('visible');
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('visible');
+}
+const sections=document.querySelectorAll('.section');
+const navItems=document.querySelectorAll('.nav-item');
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navItems.forEach(n=>{n.classList.remove('active');if(n.getAttribute('href')==='#'+e.target.id)n.classList.add('active');});
+    }
+  });
+},{rootMargin:'-15% 0px -70% 0px'});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>
